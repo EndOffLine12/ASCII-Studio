@@ -1,0 +1,46 @@
+<div id="copilotShell" class="copilot-shell" data-state="closed">
+  <button id="copilotLaunch" type="button" class="copilot-launch" aria-label="Otwórz ASCII Copilot" aria-controls="copilotPanel" aria-expanded="false">
+    <span class="cp-drop" aria-hidden="true"><span class="cp-current"></span><span class="cp-core"></span><span class="cp-sheen"></span></span>
+  </button>
+  <div id="copilotPanel" class="cp-panel" role="dialog" aria-modal="false" aria-labelledby="copilotTitle" inert aria-hidden="true">
+    <div class="cp-top">
+      <div class="cp-mini" aria-hidden="true"><span></span></div>
+      <div class="cp-heading"><h2 id="copilotTitle">ASCII Copilot</h2><p id="copilotStatus" class="cp-status"><i></i><span class="pl">Tryb lokalny</span><span class="en">Local mode</span></p></div>
+      <div class="cp-top-actions">
+        <button id="copilotClear" class="cp-icon" type="button" title="Nowa rozmowa" aria-label="Nowa rozmowa"><span aria-hidden="true">＋</span></button>
+        <button id="copilotClose" class="cp-icon" type="button" title="Zamknij" aria-label="Zamknij"><span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div class="cp-navigation" role="tablist" aria-label="Copilot">
+      <button id="cpChatTab" type="button" role="tab" aria-selected="true" aria-controls="cpChatView"><span class="pl">Asystent</span><span class="en">Assistant</span></button>
+      <button id="cpImageTab" type="button" role="tab" aria-selected="false" aria-controls="cpImageView"><span class="pl">Obrazy</span><span class="en">Images</span></button>
+    </div>
+    <div id="cpChatView" role="tabpanel" aria-labelledby="cpChatTab" class="cp-view">
+      <div id="cpMessages" class="cp-messages" role="log" aria-live="polite" aria-label="Rozmowa">
+        <div id="cpWelcome" class="cp-welcome">
+          <div class="cp-welcome-orb" aria-hidden="true"><span></span><i></i></div>
+          <h3><span class="pl">Witaj w Copilocie.</span><span class="en">Welcome to Copilot.</span></h3>
+          <p><span class="pl">Sprawdź ustawienia projektu lub skorzystaj z poradnika. Model AI nie jest jeszcze połączony.</span><span class="en">Inspect your project or search the guide. The AI model is not connected yet.</span></p>
+          <div class="cp-suggestions">
+            <button type="button" data-query="context"><span class="cp-suggestion-mark">⌘</span><span class="pl">Stan edytora</span><span class="en">Editor status</span><span class="cp-arrow">↗</span></button>
+            <button type="button" data-query="speed"><span class="cp-suggestion-mark">⌁</span><span class="pl">Jak zrobić Speed Ramp?</span><span class="en">How to speed ramp?</span><span class="cp-arrow">↗</span></button>
+            <button type="button" data-query="gradient"><span class="cp-suggestion-mark">◐</span><span class="pl">Jak zrobić gradient?</span><span class="en">How to create a gradient?</span><span class="cp-arrow">↗</span></button>
+          </div>
+        </div>
+        <div id="cpThread"></div>
+      </div>
+      <form id="cpForm" class="cp-composer">
+        <textarea id="cpInput" rows="2" maxlength="1600" placeholder="Zapytaj o funkcje edytora..." aria-label="Wiadomość"></textarea>
+        <div class="cp-compose-actions"><span class="cp-local-note"><span class="pl">Lokalna pomoc · bez wysyłania plików</span><span class="en">Local help · no file uploads</span></span><button id="cpSend" type="submit" class="cp-send" disabled><span class="pl">Wyślij</span><span class="en">Send</span><span aria-hidden="true">↑</span></button></div>
+      </form>
+    </div>
+    <div id="cpImageView" class="cp-view cp-image-view" role="tabpanel" aria-labelledby="cpImageTab" hidden>
+      <div class="cp-image-mark" aria-hidden="true"><i></i><b></b><span>✦</span></div>
+      <h3><span class="pl">Studio obrazów</span><span class="en">Image studio</span></h3>
+      <p><span class="pl">Generowanie, nowe wersje i edycja obrazów będą dostępne po integracji usługi AI. Na razie możesz zaimportować własną grafikę bezpośrednio do edytora.</span><span class="en">Generation, variants and image editing will be available after AI integration. For now you can import your own image directly into the editor.</span></p>
+      <button id="cpImport" type="button" class="cp-import"><span class="pl">Importuj obraz</span><span class="en">Import image</span><span aria-hidden="true">↗</span></button>
+      <input id="cpImageFile" type="file" accept="image/*" hidden>
+      <p class="cp-image-note"><span class="pl">Import działa lokalnie i nie wymaga API.</span><span class="en">Import works locally, without an API.</span></p>
+    </div>
+  </div>
+</div>

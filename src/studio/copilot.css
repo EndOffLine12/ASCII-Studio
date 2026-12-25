@@ -1,0 +1,117 @@
+/* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
+#copilotShell{
+ --cp-blue:#80e7ff;--cp-violet:#ae9bff;--cp-text:#eaf3ff;
+ position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));
+ z-index:12;width:78px;height:86px;isolation:isolate;
+ color:var(--cp-text);border:1px solid #9de8ff66;
+ border-radius:68% 32% 51% 49% / 65% 34% 66% 35%;
+ background:radial-gradient(ellipse at 42% 22%,#b5f9ff45,transparent 58%),radial-gradient(ellipse at 66% 82%,#805cff4a,transparent 62%),linear-gradient(138deg,#1d4d7b99,#10192ece 58%,#253b6e99);
+ box-shadow:inset 2px 3px 7px #c5f5ff36,inset -2px -3px 10px #94acff32,0 0 24px #48c9ff4f,0 8px 25px #0008;
+ -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+ transition:width .52s cubic-bezier(.2,.8,.2,1),height .52s cubic-bezier(.2,.8,.2,1),border-radius .56s cubic-bezier(.21,.76,.14,1),background .45s,box-shadow .45s;
+ overflow:hidden;
+}
+#copilotShell *{box-sizing:border-box}
+#copilotShell::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 8% 0%,#4bbdff26,transparent 48%),radial-gradient(ellipse at 96% 0%,#8d71ff26,transparent 50%),linear-gradient(125deg,#d9f9ff09,transparent 35%);
+ opacity:0;transition:opacity .4s;
+}
+#copilotShell::after{
+ content:"";position:absolute;pointer-events:none;bottom:-38px;right:-40px;width:160px;height:160px;
+ border:1px solid #a9ecff88;border-radius:48%;background:radial-gradient(circle,#a2e8ff18,transparent 70%);opacity:0;transform:scale(.3);
+}
+#copilotShell[data-state=open]{width:min(418px,calc(100vw - 32px));height:min(610px,calc(100dvh - 44px));border-radius:25px;border-color:#accbff72;background:linear-gradient(146deg,#111e3bef,#090e23f5 54%,#151b37f5);box-shadow:inset 0 1px 5px #d8f4ff30,0 20px 70px #0009,0 0 31px #7797ff27}
+#copilotShell[data-state=open]::before{opacity:1}
+#copilotShell[data-state=open]::after{animation:cp-wave .72s cubic-bezier(.16,.68,.24,1) both}
+@keyframes cp-wave{0%{opacity:.82;transform:scale(.35)}75%{opacity:.23}100%{opacity:0;transform:scale(6.7)}}
+#copilotShell[data-state=closed]:hover{border-color:#d7f9ffb0;box-shadow:inset 2px 3px 10px #c5f5ff4d,0 0 35px #6dd1ff70,0 8px 30px #0009}
+#copilotShell[data-state=closed] .copilot-launch{opacity:1;pointer-events:auto;transition:opacity .25s .23s}
+#copilotShell .copilot-launch{
+ position:absolute;display:grid;place-items:center;inset:0;width:100%;height:100%;border:0;border-radius:inherit;padding:0;
+ background:transparent!important;box-shadow:none!important;transform:none!important;opacity:0;pointer-events:none;transition:opacity .18s;
+}
+#copilotShell button::after{display:none}
+#copilotShell .copilot-launch:focus-visible{outline:2px solid #e4fcff;outline-offset:-5px}
+#copilotShell .cp-drop{
+ position:relative;width:59px;height:67px;display:block;margin-left:1px;margin-top:1px;overflow:hidden;
+ border-radius:72% 28% 56% 44% / 65% 34% 66% 35%;
+ background:radial-gradient(ellipse at 32% 25%,#d1fcffbd 0,transparent 29%),radial-gradient(ellipse at 25% 60%,#1bd8ff88 0,transparent 55%),radial-gradient(ellipse at 78% 64%,#606effbc 0,transparent 65%),linear-gradient(155deg,#66edffdc 2%,#167daf87 42%,#353b99b0 71%,#a2d8faad);
+ box-shadow:inset 2px 2px 4px #ddfcffbb,inset -1px -3px 6px #b5caff8c,0 0 19px #59ccff91;
+ transform:rotate(-5deg);animation:cp-breathe 4.8s ease-in-out infinite;
+}
+.cp-current{position:absolute;inset:-43%;border-radius:50%;background:repeating-conic-gradient(from 25deg at 48% 52%,transparent 0deg 7deg,#d3faff40 8deg 9deg,transparent 10deg 17deg,#abc8ff26 18deg 19deg,transparent 20deg 25deg);transform:rotate(0deg) scale(.8,1.3);mask-image:radial-gradient(ellipse,#0000 14%,#000 38%,#0000 69%);mix-blend-mode:screen;animation:cp-current 11s linear infinite}
+.cp-core{position:absolute;left:25%;top:38%;width:43%;height:47%;border-radius:56% 44% 64% 36% / 49% 53% 47% 51%;background:radial-gradient(ellipse at 34% 25%,#e0fdff 0,#e6f4ffb0 35%,#9cbbff33 67%,transparent 78%);filter:blur(.6px);transform:rotate(24deg);box-shadow:0 0 11px #d3f5ff6e}
+.cp-sheen{position:absolute;inset:5px;border-radius:inherit;background:radial-gradient(ellipse at 17% 23%,#e9ffffbc 0,transparent 12%),radial-gradient(ellipse at 76% 74%,#f1f8ffde 0,transparent 13%),linear-gradient(130deg,#ffffff33,transparent 34%);mix-blend-mode:screen}
+@keyframes cp-breathe{0%,100%{transform:rotate(-5deg) scale(.96,1.02);border-radius:72% 28% 56% 44% / 65% 34% 66% 35%}50%{transform:rotate(1deg) scale(1.02,.96);border-radius:67% 33% 49% 51% / 59% 39% 61% 41%}}
+@keyframes cp-current{to{transform:rotate(360deg) scale(.8,1.3)}}
+#copilotShell[data-state=closed] .copilot-launch:hover .cp-drop{filter:brightness(1.15)}
+#copilotShell[data-state=open] .cp-drop{animation-play-state:paused}
+.cp-panel{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:17px 17px 15px;opacity:0;transform:translate(14px,20px) scale(.965);transform-origin:bottom right;pointer-events:none;transition:opacity .15s,transform .28s;overflow:hidden}
+#copilotShell[data-state=open] .cp-panel{opacity:1;transform:none;pointer-events:auto;transition:opacity .29s .16s,transform .36s .13s}
+.cp-top{display:flex;align-items:center;gap:11px;flex-shrink:0;padding:2px 1px 13px}
+.cp-mini{width:37px;height:39px;flex:0 0 37px;border-radius:67% 33% 52% 48%/63% 35% 65% 37%;background:radial-gradient(ellipse at 30% 23%,#e2ffff,transparent 43%),radial-gradient(ellipse at 61% 83%,#b3a5ff9c,transparent 62%),linear-gradient(145deg,#5de9ffb8,#325cb3);box-shadow:0 0 15px #65caff6c,inset 0 1px 3px #f4ffffb0;position:relative}
+.cp-mini span{position:absolute;inset:17% 29% 21% 15%;border-radius:50%;background:radial-gradient(ellipse,#e6fdffaf,transparent 65%);transform:rotate(24deg)}
+.cp-heading{min-width:0;flex:1}
+#copilotTitle{font:650 15px/1.5 var(--code);letter-spacing:-.4px;margin:0;color:#e9f4ff}
+#copilotTitle::before{display:none}
+.cp-status{font:11px/1.3 var(--code);margin:2px 0 0;color:#a6bcdd;display:flex;align-items:center;gap:6px}
+.cp-status i{width:6px;height:6px;border-radius:50%;background:#75e9d8;box-shadow:0 0 8px #48e6d9}
+.cp-top-actions{display:flex;gap:5px}
+#copilotShell .cp-icon{font:20px/1 var(--code);width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:11px;background:#a4bcff0b;border-color:#aac4ff3b;box-shadow:inset 0 1px 2px #e8faff16;color:#ccdefb}
+.cp-navigation{flex-shrink:0;display:flex;gap:4px;padding:4px;border:1px solid #9ab4ff24;border-radius:13px;background:#05091a80;margin-bottom:12px}
+#copilotShell .cp-navigation button{flex:1;font:600 12px var(--code);padding:8px 10px;border-radius:9px;background:transparent;box-shadow:none;border:1px solid transparent;color:#aebbdc;transform:none}
+#copilotShell .cp-navigation button[aria-selected=true]{color:#e4faff;background:linear-gradient(116deg,#3b599f70,#6c4faf45);border-color:#bdc9ff44;box-shadow:inset 0 1px 2px #e8f9ff24}
+.cp-view{display:flex;flex-direction:column;flex:1;min-height:0}
+.cp-messages{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#50628f transparent;padding:8px 3px 12px}
+.cp-welcome{text-align:center;padding:11px 8px 10px}
+.cp-welcome-orb{height:65px;width:65px;position:relative;border-radius:49% 51% 45% 55%;margin:1px auto 16px;background:radial-gradient(ellipse at 36% 25%,#e0fdff 0,#b8f3ffb0 14%,transparent 42%),radial-gradient(ellipse at 74% 77%,#aab0ffab,transparent 60%),linear-gradient(150deg,#68bce2,#295b9b 50%,#343f83);box-shadow:inset 0 0 9px #b8f3ffc0,0 0 30px #65caff69;overflow:hidden}
+.cp-welcome-orb span,.cp-welcome-orb i{position:absolute;inset:7px;border-radius:50%;border:1px solid #f3fbff95;transform:rotate(-36deg) scaleY(.5);box-shadow:0 0 7px #c5eaff80}
+.cp-welcome-orb i{transform:rotate(65deg) scaleY(.64);inset:10px 4px;opacity:.72}
+.cp-welcome h3,.cp-image-view h3{font:650 18px/1.3 var(--code);letter-spacing:-.5px;margin:0 0 9px;color:#eff7ff}
+.cp-welcome p,.cp-image-view p{font:13px/1.55 system-ui,sans-serif;color:#aabbd9;margin:0 auto 15px;max-width:320px}
+.cp-suggestions{display:flex;flex-direction:column;gap:7px;margin:20px 0 0;text-align:left}
+#copilotShell .cp-suggestions button{font:12px/1.4 var(--code);display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:11px;background:linear-gradient(118deg,#adc9ff0e,#9d8cff0a);box-shadow:inset 0 1px #e4efff10;border:1px solid #aabbf52c;text-align:left;color:#cddfff}
+.cp-suggestion-mark{color:#91dfff;font-size:17px;width:21px;text-align:center}
+.cp-arrow{margin-left:auto;color:#a9beff}
+.cp-composer{margin:0;padding:10px 10px 9px;border-radius:15px;background:#090e22c9;border:1px solid #a3bcff50;box-shadow:inset 0 1px 2px #cbd9ff15;flex-shrink:0}
+#cpInput{display:block;width:100%;resize:none;background:none;border:0;border-radius:0;padding:3px 2px;color:#eef6ff;font:13px/1.5 system-ui,sans-serif;min-height:48px;outline:none}
+#cpInput::placeholder{color:#8f9db8}
+.cp-composer:focus-within{border-color:#98dfff91;box-shadow:0 0 15px #58aaff1b}
+.cp-compose-actions{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.cp-local-note{font:10px/1.4 var(--code);color:#8296ba;max-width:65%;text-align:left}
+#copilotShell .cp-send{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;border-color:#a6d9ff85;font:600 12px var(--code);background:linear-gradient(120deg,#459be0,#695dc7);color:white;box-shadow:inset 0 1px 3px #e2f5ff50,0 0 13px #478ffd39}
+#copilotShell .cp-send:disabled{opacity:.46;cursor:default}
+.cp-message{margin:0 0 12px;max-width:100%;display:flex;flex-direction:column;gap:4px}
+.cp-message small{font:10px var(--code);letter-spacing:.3px;color:#94a9d2;margin:0 3px}
+.cp-bubble{font:13px/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:13px;background:#a3b9ff10;border:1px solid #a3b9ff27;padding:11px 12px;color:#e1eaff}
+.cp-message[data-role=user]{align-items:flex-end}
+.cp-message[data-role=user] .cp-bubble{max-width:90%;background:linear-gradient(120deg,#395a965e,#5a46965b)}
+.cp-message[data-role=assistant] .cp-bubble{max-width:100%}
+#copilotShell .cp-inline-action{align-self:flex-start;border-radius:9px;font:11px var(--code);padding:7px 10px;margin-top:2px}
+.cp-image-view{align-items:center;justify-content:center;text-align:center;overflow-y:auto;padding:12px 8px}
+.cp-image-mark{width:108px;height:83px;border:1px solid #a2dcff6e;border-radius:20px;margin:4px auto 22px;background:radial-gradient(ellipse at 30% 17%,#92e8ff77,transparent 56%),linear-gradient(145deg,#1b315c,#2c2557);box-shadow:0 0 23px #799cf94d,inset 0 1px 5px #d7efff38;position:relative;overflow:hidden}
+.cp-image-mark i,.cp-image-mark b{position:absolute;width:60px;height:48px;transform:rotate(42deg);border-radius:11px;bottom:-21px;left:1px;background:linear-gradient(155deg,#79dcffb0,#7068da96);border:1px solid #d5faff55}
+.cp-image-mark b{left:49px;bottom:-30px;background:linear-gradient(155deg,#c59bffc0,#7d7de684)}
+.cp-image-mark span{position:absolute;top:15px;right:18px;color:#eaffff;font-size:24px;text-shadow:0 0 14px #c6edff}
+#copilotShell .cp-import{background:linear-gradient(122deg,#80d9ff,#b9a2ff);color:#0a1427;font:650 12px var(--code);border-color:#d5efff95;border-radius:12px;padding:11px 17px}
+.cp-import span[aria-hidden]{margin-left:8px}
+.cp-image-view .cp-image-note{font:11px/1.5 var(--code);color:#8fa4c5;margin-top:14px}
+body.wall #copilotShell,body.faq #copilotShell,#copilotShell[hidden]{display:none!important}
+#copilotShell[aria-busy=true]{display:none!important}
+@media(min-width:951px){body:not(.faq):not(.wall){padding-bottom:110px}}
+@media(max-width:950px){body:not(.faq):not(.wall){padding-bottom:100px}}
+@media(max-width:560px){
+ #copilotShell{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:66px;height:73px}
+ #copilotShell .cp-drop{width:51px;height:57px}
+ #copilotShell[data-state=open]{width:calc(100vw - 40px);height:min(620px,calc(100dvh - 24px));border-radius:21px}
+ .cp-panel{padding:13px 12px 12px}.cp-welcome{padding:4px 3px 8px}
+ .cp-local-note{font-size:9px}.cp-welcome-orb{width:54px;height:54px;margin-bottom:13px}
+}
+@media(max-height:500px){#copilotShell[data-state=open]{height:calc(100dvh - 24px)}.cp-welcome-orb{display:none}.cp-panel{padding:10px}.cp-top{padding-bottom:7px}.cp-navigation{margin-bottom:5px}.cp-welcome{padding:0 0 5px}}
+@media(prefers-reduced-motion:reduce){#copilotShell,#copilotShell *{transition:none!important;animation:none!important}#copilotShell::after{animation:none!important}}
+
+/* Clip the already laid-out panel as the liquid shell expands. */
+#copilotShell .cp-panel{position:absolute;right:0;bottom:0;width:min(418px,calc(100vw - 32px));height:min(610px,calc(100dvh - 44px))}
+@media(max-width:560px){#copilotShell .cp-panel{width:calc(100vw - 40px);height:min(620px,calc(100dvh - 24px))}}
+@media(max-height:500px){#copilotShell .cp-panel{height:calc(100dvh - 24px)}}
