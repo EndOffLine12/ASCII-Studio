@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Optimized the CPU renderer: reused buffers, canvas layers and scalar color channels.
+- Added single-flight worker preview, stale-frame rejection and safe fallback.
+- Added optional WebGL 2 glyph-atlas preview beta; recording and file exports retain Canvas 2D.
+
 - Added custom video export target bitrate (1–100 Mb/s), 80 Mb/s preset, bilingual controls and validation.
 - Kept 12 Mb/s as the default.
 
