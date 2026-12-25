@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="pl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040611">
+<meta name="color-scheme" content="dark">
 <title>ASCII Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2345DFC3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239675FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23101317%22%2F%3E%3Cpath%20d%3D%22M22%2017H13V47H22M42%2017H51V47H42M37%2016L27%2048%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101114;color:#eeeef0;font:14px system-ui,sans-serif;--lime:#c0fa78;color-scheme:dark}
@@ -239,7 +242,20 @@ section:has(#drawer:not([hidden])){position:static}
  #drawer #strip #leftGrip{background:#a99aff}#strip b{pointer-events:none}
  #strip{margin:20px 8px}#drawer .pane[hidden]{display:none}
  #drawer .tools button{flex:1}
- #curve{height:176px;touch-action:none;user-select:none}#pointTools{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#pointInfo{margin:0 auto 0 0;font-size:12px}#curve:focus-visible{outline:2px solid #89e7ff}/* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
+ #curve{height:176px;touch-action:none;user-select:none}#pointTools{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#pointInfo{margin:0 auto 0 0;font-size:12px}#curve:focus-visible{outline:2px solid #89e7ff}
+/* Match the page and browser safe areas; keep content clear of the notch and home indicator. */
+html{background:#040611;color-scheme:dark;overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-left:env(safe-area-inset-left,0px);padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+body.wall #return{top:calc(20px + env(safe-area-inset-top,0px));right:calc(20px + env(safe-area-inset-right,0px))}
+#stage{position:relative}
+#stage.is-fullscreen{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:#040509;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#stage:fullscreen{width:100%;height:100%;margin:0;border:0;aspect-ratio:auto}
+#stage.is-viewport-fullscreen{position:fixed;inset:0;z-index:1000;height:100vh;height:100dvh;touch-action:none}
+#stage #fullExit{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));min-height:44px;font-size:12px;padding:8px 14px;background:#10152de8;color:#eff5ff}
+html.viewport-fullscreen{overflow:hidden}
+body.viewport-fullscreen{position:fixed;top:var(--fullscreen-scroll,0px);left:0;width:100%;overflow:hidden}
+@media(max-width:650px){input[type=text],input[type=number],select{font-size:16px}}
+/* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
 #copilotShell{
  --cp-blue:#80e7ff;--cp-violet:#ae9bff;--cp-text:#eaf3ff;
  position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));
@@ -340,8 +356,8 @@ section:has(#drawer:not([hidden])){position:static}
 .cp-image-view .cp-image-note{font:11px/1.5 var(--code);color:#8fa4c5;margin-top:14px}
 body.wall #copilotShell,body.faq #copilotShell,#copilotShell[hidden]{display:none!important}
 #copilotShell[aria-busy=true]{display:none!important}
-@media(min-width:951px){body:not(.faq):not(.wall){padding-bottom:110px}}
-@media(max-width:950px){body:not(.faq):not(.wall){padding-bottom:100px}}
+@media(min-width:951px){body:not(.faq):not(.wall){padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:950px){body:not(.faq):not(.wall){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:560px){
  #copilotShell{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:66px;height:73px}
  #copilotShell .cp-drop{width:51px;height:57px}
@@ -367,7 +383,7 @@ body.wall #copilotShell,body.faq #copilotShell,#copilotShell[hidden]{display:non
 </div></header>
 <main><section>
 <div class="row"><b>●</b><span id="info"></span><button class="push" id="demo">Zmień demo</button></div>
-<div id="stage"><canvas id="view"></canvas></div>
+<div id="stage"><canvas id="view"></canvas><button id="fullExit" type="button" hidden><span class="pl">✕ Zamknij pełny ekran</span><span class="en">✕ Exit full screen</span></button></div>
 <footer>
 <button id="play">Pauza</button>
 <input aria-label="Pozycja na osi czasu" type="range" id="seek" min="0" max="1" step=".001" value="0" disabled>
@@ -815,7 +831,71 @@ function endScrub(){
 addEventListener('pointerup',endScrub);addEventListener('pointercancel',endScrub);addEventListener('blur',endScrub);
 seek.oninput=seekTo;
 
-$('full').onclick=()=>$('stage').requestFullscreen().catch(()=>tell('Pełny ekran niedostępny.'));
+// Native fullscreen when available, otherwise a top-level viewport overlay (e.g. iPhone).
+(()=>{
+ const stage=$('stage'), open=$('full'), close=$('fullExit');
+ let fallback=false, nativeActive=false, entering=false, savedScroll=0, anchor=null, inertState=[];
+ function showClose(active){
+  stage.classList.toggle('is-fullscreen',active);
+  close.hidden=!active;open.setAttribute('aria-expanded',String(active));
+ }
+ function enterFallback(){
+  if(fallback||document.fullscreenElement===stage)return;
+  savedScroll=window.scrollY;
+  anchor=document.createComment('stage fullscreen return point');
+  stage.before(anchor);
+  document.body.append(stage);
+  fallback=true;
+  inertState=[...document.querySelectorAll('body > header,body > main,body > #guide,body > #return')].map(el=>[el,el.inert]);
+  for(const [el] of inertState)el.inert=true;
+  document.body.style.setProperty('--fullscreen-scroll',-savedScroll+'px');
+  document.documentElement.classList.add('viewport-fullscreen');
+  document.body.classList.add('viewport-fullscreen');
+  stage.classList.add('is-viewport-fullscreen');
+  showClose(true);close.focus({preventScroll:true});
+ }
+ function exitFallback(){
+  if(!fallback)return;
+  fallback=false;
+  stage.classList.remove('is-viewport-fullscreen');
+  anchor.replaceWith(stage);anchor=null;
+  for(const [el,previous] of inertState)el.inert=previous;
+  inertState=[];
+  document.body.classList.remove('viewport-fullscreen');
+  document.documentElement.classList.remove('viewport-fullscreen');
+  document.body.style.removeProperty('--fullscreen-scroll');
+  showClose(false);
+  open.focus({preventScroll:true});window.scrollTo(0,savedScroll);
+ }
+ async function exit(){
+  if(fallback){exitFallback();return}
+  if(document.fullscreenElement===stage&&document.exitFullscreen){
+   try{await document.exitFullscreen()}catch{}
+  }
+ }
+ open.setAttribute('aria-controls','stage');open.setAttribute('aria-expanded','false');
+ open.onclick=async()=>{
+  if(entering||fallback||document.fullscreenElement===stage)return;
+  entering=true;
+  try{
+   if(typeof stage.requestFullscreen==='function'&&document.fullscreenEnabled!==false){
+    try{await stage.requestFullscreen();if(document.fullscreenElement===stage)return}catch{}
+   }
+   enterFallback();
+  }finally{entering=false}
+ };
+ close.onclick=exit;
+ document.addEventListener('fullscreenchange',()=>{
+  const active=document.fullscreenElement===stage;
+  if(active){nativeActive=true;showClose(true);close.focus({preventScroll:true})}
+  else if(nativeActive){nativeActive=false;showClose(false);open.focus({preventScroll:true})}
+ });
+ document.addEventListener('keydown',e=>{
+  if(fallback&&e.key==='Escape'){e.preventDefault();exitFallback()}
+  else if(fallback&&e.key==='Tab'){e.preventDefault();close.focus({preventScroll:true})}
+ });
+ window.addEventListener('hashchange',()=>{if(fallback)exitFallback()});
+})();
 function save(blob,ext){
   if(!blob||!blob.size)return tell('Brak danych do zapisania.');
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
@@ -1524,7 +1604,7 @@ const copilotPanel = (() => {
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();setOpen(false)}});
  function syncVisibility(){
-  const hidden=!!document.fullscreenElement||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-pressed')==='true';
+  const hidden=!!document.fullscreenElement||document.body.classList.contains('viewport-fullscreen')||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-pressed')==='true';
   if(hidden&&open)setOpen(false,false);shell.hidden=hidden;
  }
  new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});

@@ -99,8 +99,8 @@
 .cp-image-view .cp-image-note{font:11px/1.5 var(--code);color:#8fa4c5;margin-top:14px}
 body.wall #copilotShell,body.faq #copilotShell,#copilotShell[hidden]{display:none!important}
 #copilotShell[aria-busy=true]{display:none!important}
-@media(min-width:951px){body:not(.faq):not(.wall){padding-bottom:110px}}
-@media(max-width:950px){body:not(.faq):not(.wall){padding-bottom:100px}}
+@media(min-width:951px){body:not(.faq):not(.wall){padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:950px){body:not(.faq):not(.wall){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:560px){
  #copilotShell{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:66px;height:73px}
  #copilotShell .cp-drop{width:51px;height:57px}

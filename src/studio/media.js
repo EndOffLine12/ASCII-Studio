@@ -98,4 +98,68 @@ function endScrub(){
 addEventListener('pointerup',endScrub);addEventListener('pointercancel',endScrub);addEventListener('blur',endScrub);
 seek.oninput=seekTo;
 
-$('full').onclick=()=>$('stage').requestFullscreen().catch(()=>tell('Pełny ekran niedostępny.'));
+// Native fullscreen when available, otherwise a top-level viewport overlay (e.g. iPhone).
+(()=>{
+ const stage=$('stage'), open=$('full'), close=$('fullExit');
+ let fallback=false, nativeActive=false, entering=false, savedScroll=0, anchor=null, inertState=[];
+ function showClose(active){
+  stage.classList.toggle('is-fullscreen',active);
+  close.hidden=!active;open.setAttribute('aria-expanded',String(active));
+ }
+ function enterFallback(){
+  if(fallback||document.fullscreenElement===stage)return;
+  savedScroll=window.scrollY;
+  anchor=document.createComment('stage fullscreen return point');
+  stage.before(anchor);
+  document.body.append(stage);
+  fallback=true;
+  inertState=[...document.querySelectorAll('body > header,body > main,body > #guide,body > #return')].map(el=>[el,el.inert]);
+  for(const [el] of inertState)el.inert=true;
+  document.body.style.setProperty('--fullscreen-scroll',-savedScroll+'px');
+  document.documentElement.classList.add('viewport-fullscreen');
+  document.body.classList.add('viewport-fullscreen');
+  stage.classList.add('is-viewport-fullscreen');
+  showClose(true);close.focus({preventScroll:true});
+ }
+ function exitFallback(){
+  if(!fallback)return;
+  fallback=false;
+  stage.classList.remove('is-viewport-fullscreen');
+  anchor.replaceWith(stage);anchor=null;
+  for(const [el,previous] of inertState)el.inert=previous;
+  inertState=[];
+  document.body.classList.remove('viewport-fullscreen');
+  document.documentElement.classList.remove('viewport-fullscreen');
+  document.body.style.removeProperty('--fullscreen-scroll');
+  showClose(false);
+  open.focus({preventScroll:true});window.scrollTo(0,savedScroll);
+ }
+ async function exit(){
+  if(fallback){exitFallback();return}
+  if(document.fullscreenElement===stage&&document.exitFullscreen){
+   try{await document.exitFullscreen()}catch{}
+  }
+ }
+ open.setAttribute('aria-controls','stage');open.setAttribute('aria-expanded','false');
+ open.onclick=async()=>{
+  if(entering||fallback||document.fullscreenElement===stage)return;
+  entering=true;
+  try{
+   if(typeof stage.requestFullscreen==='function'&&document.fullscreenEnabled!==false){
+    try{await stage.requestFullscreen();if(document.fullscreenElement===stage)return}catch{}
+   }
+   enterFallback();
+  }finally{entering=false}
+ };
+ close.onclick=exit;
+ document.addEventListener('fullscreenchange',()=>{
+  const active=document.fullscreenElement===stage;
+  if(active){nativeActive=true;showClose(true);close.focus({preventScroll:true})}
+  else if(nativeActive){nativeActive=false;showClose(false);open.focus({preventScroll:true})}
+ });
+ document.addEventListener('keydown',e=>{
+  if(fallback&&e.key==='Escape'){e.preventDefault();exitFallback()}
+  else if(fallback&&e.key==='Tab'){e.preventDefault();close.focus({preventScroll:true})}
+ });
+ window.addEventListener('hashchange',()=>{if(fallback)exitFallback()});
+})();

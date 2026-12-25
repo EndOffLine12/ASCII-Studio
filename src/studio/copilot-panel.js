@@ -131,7 +131,7 @@ const copilotPanel = (() => {
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();setOpen(false)}});
  function syncVisibility(){
-  const hidden=!!document.fullscreenElement||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-pressed')==='true';
+  const hidden=!!document.fullscreenElement||document.body.classList.contains('viewport-fullscreen')||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-pressed')==='true';
   if(hidden&&open)setOpen(false,false);shell.hidden=hidden;
  }
  new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});
