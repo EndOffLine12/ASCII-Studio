@@ -250,6 +250,7 @@ body.viewport-fullscreen{position:fixed;top:var(--fullscreen-scroll,0px);left:0;
 
 #bitrateCustom{margin-top:10px}#bitrateCustom p{margin:6px 0 0}
 #bitrateCustom input:invalid{border-color:#ff8ca8}
+#previewStatus{font:10px var(--code);color:#a6afcf;margin-top:5px;text-align:right}
 /* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
 #copilotShell{
  --cp-blue:#80e7ff;--cp-violet:#ae9bff;--cp-text:#eaf3ff;
