@@ -24,8 +24,8 @@ jobs:
       - run: node scripts/build.cjs
       - run: node scripts/build.cjs --check
       - uses: actions/configure-pages@v6.0.0
-      - uses: actions/upload-pages-artifact@v5.0.1
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: web
-      - uses: actions/deploy-pages@v5.0.1
+      - uses: actions/deploy-pages@v4
         id: deployment
