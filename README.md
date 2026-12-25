@@ -7,6 +7,8 @@
 ![npm dependencies](https://img.shields.io/badge/npm_dependencies-0-45dfc3?style=flat-square&labelColor=101317)
 ![Platform](https://img.shields.io/badge/platform-Web-7959cf?style=flat-square&labelColor=101317)
 
+[![Website](https://img.shields.io/badge/WEBSITE-LAUNCH_ASCII_STUDIO-45DFC3?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=101317)](https://endoffline12.github.io/ASCII-Studio/)
+
 [Getting started](#getting-started) · [Features](#features) · [Copilot](#ascii-copilot) · [Architecture](#architecture) · [Development](#development) · [FAQ](#faq) · [Polski](docs/README.pl.md)
 
 </div>
@@ -41,6 +43,8 @@ Download the repository to open these HTML files locally; GitHub's file viewer i
 ## Getting started
 
 ### Run the studio
+
+**[Launch ASCII Studio online](https://endoffline12.github.io/ASCII-Studio/)** — no download or installation required. For offline use:
 
 1. Download and extract the repository using **Code → Download ZIP**.
 2. Open `dist/ASCII-Studio-Cosmos.html` in Microsoft Edge or Google Chrome.
