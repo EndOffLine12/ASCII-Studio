@@ -258,6 +258,7 @@ body.viewport-fullscreen{position:fixed;top:var(--fullscreen-scroll,0px);left:0;
 
 #bitrateCustom{margin-top:10px}#bitrateCustom p{margin:6px 0 0}
 #bitrateCustom input:invalid{border-color:#ff8ca8}
+#previewStatus{font:10px var(--code);color:#a6afcf;margin-top:5px;text-align:right}
 /* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
 #copilotShell{
  --cp-blue:#80e7ff;--cp-violet:#ae9bff;--cp-text:#eaf3ff;
@@ -401,7 +402,7 @@ body.wall #copilotShell,body.faq #copilotShell,#copilotShell[hidden]{display:non
 <label>Czcionka<select id="font"><option>Consolas</option><option>Courier New</option><option>Lucida Console</option><option>monospace</option></select></label>
 <span id="sample">Aa 01 · .:-=+*xo%#@</span><div class="row upload" style="margin-top:10px;font-size:12px"><span>Czcionka z pliku</span><button id="choose" style="margin-left:auto;font-size:11px;padding:7px 10px">Wybierz plik</button><input hidden type="file" id="custom" accept=".ttf,.otf,.woff,.woff2" aria-describedby="hint"></div><div id="hint">Opcjonalnie wybierz plik TTF, OTF, WOFF lub WOFF2. Czcionka działa tylko w tej karcie do odświeżenia strony.</div>
 <label>Znaki<input type="text" id="chars" value=" .:-=+*xo%#@" maxlength="64" spellcheck="false"></label>
-<label>Rozmiar<select id="size"><option value="1280">HD · 1280</option><option value="1920" selected>Full HD · 1920</option><option value="3840">4K · 3840</option></select></label>
+<label><span class="pl">Silnik podglądu</span><span class="en">Preview engine</span><select id="previewEngine" aria-describedby="previewStatus"><option value="worker">Auto / Worker</option><option value="gpu">WebGL 2 (Beta)</option><option value="canvas">Canvas 2D</option></select></label><div id="previewStatus" role="status" aria-live="polite">Canvas 2D</div><label>Rozmiar<select id="size"><option value="1280">HD · 1280</option><option value="1920" selected>Full HD · 1920</option><option value="3840">4K · 3840</option></select></label>
 <hr><small>TONY I EFEKTY</small><div id="sliders"></div>
 <div id="checks"><label><input type="checkbox" id="edges" checked> Podkreśl kontury</label>
 <label><input type="checkbox" id="invert">Negatyw</label><label><input type="checkbox" id="mirror">Odbicie</label></div></aside></main><button id="return">Wróć do studia</button><article id="guide"><div class="row"><button id="guideBack">← Wróć do studia</button><button id="guideLang">EN</button></div><div id="guidePL"><h1>FAQ i poradnik</h1><nav><a href="#topic00" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Pierwsze kroki</a><a href="#topic07" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Kolor i typografia</a><a href="#topic014" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Efekty i ustawienia</a><a href="#topic029" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Eksport i problemy</a></nav><h2 id="topic00">Pierwsze kroki</h2><details open><summary>Jak stworzyć pierwszy obraz?</summary><p>Wybierz „Otwórz plik” lub przeciągnij zdjęcie albo film do okna. Zacznij od PNG, JPG, MP4 lub WebM. Plik jest przetwarzany lokalnie. Bez własnego pliku możesz użyć przycisku „Zmień demo”.</p></details><details><summary>Jak przewijać i zatrzymywać podgląd?</summary><p>Przeciągnij suwak pod obrazem lub zaznacz go i użyj strzałek. Oba dema działają w 30-sekundowych pętlach. Zdjęcia mają 30 sekund na animowane efekty i dźwięk. „Pełny ekran” powiększa sam obraz.</p></details><details><summary>Jak ustawić galaktykę?</summary><p>„Tło” włącza lub wyłącza Drogę Mleczną. Użyj „Galaktyka”, aby ukryć edytor. Wróć przyciskiem lub klawiszem Esc. Galaktyka nie trafia do eksportu.</p></details><h2 id="topic07">Kolor i typografia</h2><details><summary>Jak wybrać dokładny kolor RGB?</summary><p>Kliknij próbkę lub wpisz wartości czerwieni R, zieleni G i błękitu B od 0 do 255. Zmiana automatycznie włącza RGB. Drugi próbnik ustawia tło obrazu. Jasne znaki na ciemnym tle dają największy kontrast.</p></details><details><summary>Co robią tryby kolorów?</summary><p>Oryginalny zachowuje barwy źródła. Mono daje odcienie szarości, Fosfor zielony terminal, a Bursztyn ciepły pomarańcz. RGB używa wybranej barwy i zmienia jej jasność zgodnie z obrazem.</p></details><details><summary>Jak dobrać znaki i czcionkę?</summary><p>Znaki są uporządkowane od cieni do świateł. Zacznij od spacji, potem wpisz .:-=+*#@. Dla efektu binarnego spróbuj 01. Czcionki o stałej szerokości utrzymują równą siatkę. Pliki TTF, OTF, WOFF i WOFF2 działają do odświeżenia karty.</p></details><h2 id="topic014">Efekty i ustawienia</h2><details><summary>Kolumny i rozmiar</summary><p>Więcej kolumn oznacza mniejsze znaki i dokładniejszy obraz. Rozmiar określa liczbę pikseli na dłuższym boku. Zwiększenie rozdzielczości bez zmiany kolumn wyostrzy litery.</p></details><details><summary>Jasność, kontrast i gamma</summary><p>Jasność przesuwa wszystkie tony. Kontrast zwiększa różnicę między cieniem a światłem. Gamma powyżej 100 rozjaśnia półtony, a poniżej 100 je przyciemnia.</p></details><details><summary>Nasycenie i negatyw</summary><p>Nasycenie działa w trybie Oryginalny. Przy 0 obraz staje się szary. Negatyw odwraca jasność znaków i w trybie Oryginalny także barwy.</p></details><details><summary>Poświata, winieta i linie CRT</summary><p>Poświata rozprasza światło wokół znaków. Winieta przyciemnia brzegi. Linie CRT nakładają poziome paski jak na monitorze kineskopowym.</p></details><details><summary>Glitch, fala i ziarno</summary><p>Glitch przesuwa losowe wiersze. Fala wygina je płynnie. Ziarno zmienia jasność pojedynczych pól. Pauza zatrzymuje ruch, dzięki czemu możesz zapisać wybraną klatkę.</p></details><details><summary>Kontury i odbicie lustrzane</summary><p>Kontury zastępują część znaków kreskami wzdłuż krawędzi. Wyłącz je, jeśli chcesz widzieć tylko własne znaki. Odbicie zamienia strony obrazu, zachowując czytelność liter.</p></details><details><summary>Jak uzyskać efekt retro?</summary><p>Ustaw Fosfor, 130 kolumn, poświatę 45, linie CRT 25, winietę 30 i ziarno 8. „Resetuj” przywraca ustawienia obrazu bez zamykania pliku.</p></details><h2>Zaawansowane ustawienia</h2><details><summary>Jak przyciąć film?</summary><p>Otwórz film, rozwiń Zaawansowane ustawienia pod obrazem i wybierz Montaż. Przeciągnij oba końce zaznaczenia lub wpisz sekundy Od i Do. Możesz też zatrzymać odtwarzanie i użyć przycisków Początek oraz Koniec. Fragment odtwarza wybór, a Całość przywraca pełny zakres i zwykłe tempo. Nagraj zapisuje wybrany odcinek w czasie rzeczywistym. Plik źródłowy pozostaje bez zmian.</p></details><details><summary>Jak zrobić speed ramp?</summary><p>W trybie Ręczna kliknij wykres, aby dodać punkt. Przeciągaj go w poziomie, aby zmienić czas, i w pionie, aby zmienić tempo od 0,25× do 4×. Enter wybiera kolejny punkt, strzałki przesuwają go, a Delete usuwa punkt wewnętrzny. Punkty skrajne wyznaczają początek i koniec. Dla trzech stałych pozycji wybierz Płynna lub Liniowa. Prędkości dotyczą początku, połowy i końca wybranego odcinka źródłowego. Spróbuj 2×, 0,5×, 2×. Płynna łagodzi zmianę przy punktach, a Liniowa zmienia tempo równomiernie. Wykres pokazuje prędkość, a czas po strzałce to szacunek. Pętla działa w podglądzie, eksport kończy się po jednym przejściu.</p></details><details><summary>Co oznaczają FPS, Mb/s i wygaszanie?</summary><p>FPS to docelowa liczba klatek na sekundę. Tryb 120 FPS zależy od wydajności, częstotliwości ekranu i materiału źródłowego. Nie tworzy klatek pośrednich. Mb/s określa docelową przepływność wideo. Zacznij od 30 FPS i 12 Mb/s. Przy obciążeniu możliwe są pominięte klatki i drobne różnice czasu. Rozjaśnienie i wygaszanie przechodzą od czerni i do czerni w sekundach gotowego filmu.</p></details><details><summary>Jak dodać dźwięk?</summary><p>Najpierw otwórz film, potem w zakładce Dźwięk wskaż własny plik. Przesunięcie określa, od której sekundy pliku audio rozpocząć. Ustaw głośność, narastanie i wyciszenie. Ścieżka gra w normalnym tempie niezależnie od prędkości filmu. Gdy skończy się wcześniej, pozostanie cisza. Zmiana filmu usuwa ścieżkę. Jeśli MP4 nie obsługuje audio, wybierz WebM VP9.</p></details><details><summary>Jak stworzyć własny gradient?</summary><p>Wybierz paletę albo trzy kolory A, B i C. Punkt B określa położenie koloru środkowego. Tryb liniowy uwzględnia kąt, kołowy liczy odległość od środka, a mapa tonalna przypisuje barwy cieniom, półtonom i światłom. Ruch animuje przejścia, a intensywność miesza je z obrazem. Odwróć zamienia kolory końcowe.</p></details><details><summary>Jak działają narzędzia korekcji?</summary><p>Ekspozycja zmienia jasność o jedną działkę na 100 jednostek. Temperatura równoważy czerwień i błękit. Cienie i światła sterują oddzielnymi zakresami tonalnymi. Czerń i biel ustawiają progi skrajnych tonów. Wyostrzenie wzmacnia krawędzie, a rozmycie zmiękcza szczegóły. Posteryzacja ogranicza liczbę tonów, 1 ją wyłącza. Rozdzielenie RGB dodaje barwne obwódki. Zoom, obrót i przesunięcie zmieniają kadr. Porównaj czasowo pomija korekcję z tej zakładki.</p></details><h2 id="topic029">Eksport i problemy</h2><details><summary>Czym różnią się PNG i TXT?</summary><p>PNG zapisuje wygląd bieżącej klatki z kolorami i efektami. TXT zawiera siatkę znaków bez kolorów, poświaty i przesunięć wierszy. Otwórz TXT czcionką o stałej szerokości i wyłącz zawijanie wierszy.</p></details><details><summary>Jak nagrać film?</summary><p>Wybierz format i kodek. Zacznij od MP4 z H.264 lub WebM z VP9. Ustaw pozycję, kliknij „Nagraj” i pozostaw kartę widoczną. „Zakończ” pobiera plik. Aby dołączyć dźwięk, wybierz plik w zakładce Dźwięk.</p></details><details><summary>Dlaczego brakuje kodeka albo obraz się zacina?</summary><p>Lista zależy od przeglądarki. Spróbuj HD i 100–150 kolumn. Wyłącz poświatę i animowane tło. Jeśli film się nie otwiera, spróbuj pliku MP4 z H.264. Duże pliki i długie nagrania wymagają więcej pamięci.</p></details></div><div id="guideEN" hidden><h1>FAQ & user guide</h1><nav><a href="#topic10" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Getting started</a><a href="#topic17" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Color and typography</a><a href="#topic114" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Effects and settings</a><a href="#topic129" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">Export and troubleshooting</a></nav><h2 id="topic10">Getting started</h2><details open><summary>How do I make my first image?</summary><p>Choose Open file or drop a photo or video into the window. Try PNG, JPG, MP4 or WebM. Processing stays on your device. Use Switch demo to experiment without a file.</p></details><details><summary>How do playback and seeking work?</summary><p>Drag the timeline below the preview or focus it and use the arrow keys. Both demos run in 30-second loops. Still images have 30 seconds for animated effects and audio. Full screen enlarges the artwork.</p></details><details><summary>How do I control the galaxy?</summary><p>Background toggles the Milky Way. Galaxy hides the editor. Use the return button or Esc to go back. The galaxy stays out of exports.</p></details><h2 id="topic17">Color and typography</h2><details><summary>How do I select an exact RGB color?</summary><p>Pick a swatch or enter red, green and blue values from 0 to 255. Editing a channel selects RGB automatically. The second picker sets the canvas background. Light characters on a dark background give strong contrast.</p></details><details><summary>What do the color modes do?</summary><p>Original uses the source colors. Mono gives grayscale, Phosphor gives terminal green and Amber gives warm orange. RGB shades your chosen color according to the source brightness.</p></details><details><summary>How do I pick characters and a font?</summary><p>Characters run from shadows to highlights. Start with a space followed by .:-=+*#@. Try 01 for binary art. Monospaced fonts keep the grid aligned. Imported TTF, OTF, WOFF and WOFF2 fonts last until you reload the tab.</p></details><h2 id="topic114">Effects and settings</h2><details><summary>Columns and size</summary><p>More columns give smaller characters and finer detail. Size sets the longer edge in pixels. Increasing resolution while keeping columns constant sharpens the letters.</p></details><details><summary>Brightness, contrast and gamma</summary><p>Brightness shifts all tones. Contrast increases separation between shadows and highlights. Gamma above 100 lifts midtones, while values below 100 darken them.</p></details><details><summary>Saturation and negative</summary><p>Saturation affects Original mode. At 0 the image turns gray. Negative reverses character brightness and also inverts colors in Original mode.</p></details><details><summary>Bloom, vignette and CRT lines</summary><p>Bloom spreads light around characters. Vignette darkens the edges. CRT lines overlay horizontal stripes like an old monitor.</p></details><details><summary>Glitch, wave and grain</summary><p>Glitch shifts scattered rows. Wave bends them smoothly. Grain changes individual cell brightness. Pause freezes movement so you can save a frame.</p></details><details><summary>Edges and mirror</summary><p>Edges use strokes to outline shapes. Disable them to see only your chosen characters. Mirror flips the image horizontally while keeping the letters readable.</p></details><details><summary>How do I get a retro look?</summary><p>Try Phosphor, 130 columns, bloom 45, CRT lines 25, vignette 30 and grain 8. Reset restores image settings while keeping your file open.</p></details><h2>Advanced settings</h2><details><summary>How do I trim a video?</summary><p>Open a video, expand Advanced settings below the preview and select Edit. Drag the selection handles or enter In and Out in seconds. You can also pause and use Set in and Set out. Preview plays the range. Full clip restores the full range and normal speed. Record captures your selection in real time. Your original stays intact.</p></details><details><summary>How do I create a speed ramp?</summary><p>In Manual mode click the chart to add points. Drag horizontally for time and vertically for speed from 0.25× to 4×. Enter cycles through points, arrows move them and Delete removes interior points. The end points stay at the clip boundaries. For three fixed positions choose Smooth or Linear. Speeds apply at the beginning, midpoint and end of the source range. Try 2×, 0.5×, 2×. Smooth eases the transitions near each point. Linear changes speed evenly. The chart shows speed. The time after the arrow is an estimate. Loop repeats previews, while recording stops after one pass.</p></details><details><summary>What do FPS, Mb/s and fades mean?</summary><p>FPS is the target frame rate. Reaching 120 FPS depends on performance, display refresh and source footage. No frames are interpolated. Mb/s sets the target video bitrate. Start with 30 FPS and 12 Mb/s. Heavy processing can cause dropped frames and small timing differences. Video fades transition from and to black in output seconds.</p></details><details><summary>How do I add audio?</summary><p>Open the video first, then choose a local file in Audio. Source offset skips seconds at the start of the audio file. Adjust volume and fades. Audio runs at normal speed regardless of the video speed. A shorter track leaves silence at the end. Changing the video removes the track. Try WebM VP9 if MP4 audio is unavailable.</p></details><details><summary>How do I build a gradient?</summary><p>Pick a palette or three colors A, B and C. Stop B moves the middle color. Linear uses the angle, Radial measures distance from the center and Gradient map colors shadows, midtones and highlights. Motion animates the transition. Strength blends it with the image. Reverse swaps the end colors.</p></details><details><summary>How do adjustments work?</summary><p>Exposure changes by one stop per 100 units. Temperature balances red and blue. Shadows and highlights target different tonal ranges. Black and white points set clipping thresholds. Sharpen boosts edges. Blur softens detail. Posterize reduces tonal levels, with 1 disabling it. RGB split adds colored fringes. Zoom, rotation and pan reframe the image. Compare temporarily bypasses this tab’s adjustments.</p></details><h2 id="topic129">Export and troubleshooting</h2><details><summary>How do PNG and TXT differ?</summary><p>PNG preserves the current frame with colors and effects. TXT contains plain characters without color, glow or row shifts. Open TXT in a monospaced font with line wrapping off.</p></details><details><summary>How do I record a video?</summary><p>Choose a format and codec. Start with MP4 H.264 or WebM VP9. Seek to the start, press Record and keep the tab visible. Stop downloads the file. To include sound, choose a file in Audio.</p></details><details><summary>Why is a codec missing or playback slow?</summary><p>The codec list depends on your browser. Try HD and 100–150 columns. Turn off bloom and the animated background. If a clip does not open, try H.264 MP4. Large files and long recordings use more memory.</p></details></div></article>
@@ -472,6 +473,7 @@ function update(){
   for(const [id] of controls) $(id+'Out').value=val(id);
   $('sample').style.fontFamily=family();
   for(const [id] of controls){const el=$(id);el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min)+'%')}
+  if(typeof invalidatePreview==='function')invalidatePreview();
   dirty=true;
 }
 $('reset').onclick=()=>{
@@ -645,7 +647,34 @@ function knot(){
   }
 }
 const clamp=n=>Math.max(0,Math.min(255,n));
+// Reuse working storage; keep the exact grid and Canvas2D output.
+let renderLum=new Uint8ClampedArray(0), renderSharp=new Uint8ClampedArray(0);
+const renderHex=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'));
+function resizeLayer(ctx,w,h){
+  if(ctx.canvas.width!==w)ctx.canvas.width=w;
+  if(ctx.canvas.height!==h)ctx.canvas.height=h;
+}
+// Opt-in local diagnostic. No media or measurements leave the browser.
+let perfFrames=null,perfCount=0,perfSince=0;
+function perfSummary(){
+  const frames=perfFrames||[];
+  const summarize=key=>{
+    const v=frames.map(f=>f[key]).sort((a,b)=>a-b);
+    const q=n=>v.length?Math.round(v[Math.floor((v.length-1)*n)]*100)/100:null;
+    return {median:q(.5),p95:q(.95)};
+  };
+  return {frames:perfCount,sampleCount:frames.length,elapsedMs:Math.round(performance.now()-perfSince),
+    sampleMs:summarize('sample'),luminanceMs:summarize('lum'),glyphMs:summarize('glyph'),postMs:summarize('post'),totalMs:summarize('total'),
+    lastGrid:frames.length?frames[frames.length-1].grid:null};
+}
+if(typeof window!=='undefined')window.ASCIIStudioPerformance=Object.freeze({
+  start(){perfFrames=[];perfCount=0;perfSince=performance.now();return 'Recording render timings locally (latest 240 frames).'},
+  snapshot(){return perfFrames?perfSummary():null},
+  stop(){if(!perfFrames)return null;const result=perfSummary();perfFrames=null;return result}
+});
 function render(){
+  if(typeof invalidatePreview==='function')invalidatePreview();
+  const perfStart=perfFrames?performance.now():0;
   if(source===demo.canvas)orbit?planet():knot();
   const w=source.videoWidth||source.naturalWidth||source.width, h=source.videoHeight||source.naturalHeight||source.height;
   if(!w||!h||video()&&source.readyState<2)return;
@@ -655,7 +684,7 @@ function render(){
   const cols=Math.max(1,Math.min(val('cols'),Math.floor(W/3),Math.round(600*W/H)));
   const rows=Math.max(1,Math.round(H*cols/(W*1.85)));
   const dx=W/cols, dy=H/rows;
-  sample.canvas.width=cols; sample.canvas.height=rows;
+  resizeLayer(sample,cols,rows);
   sample.fillStyle='black'; sample.fillRect(0,0,cols,rows);
   sample.imageSmoothingQuality='high'; sample.save();if($('mirror').checked){sample.translate(cols,0);sample.scale(-1,1)}const fx=id=>comparing?+$(id).defaultValue:val(id);
   const zoom=fx('zoom')/100;
@@ -664,18 +693,22 @@ function render(){
   if(fx('soft'))sample.filter='blur('+(fx('soft')*.038)+'px)';
   sample.drawImage(source,-w/2,-h/2,w,h);sample.restore();
   const pixels=sample.getImageData(0,0,cols,rows).data;
+  const perfSample=perfFrames?performance.now():0;
   const exposure=2**(fx('expo')/100),warm=fx('temp')*.64,low=fx('dark'),high=fx('lights'),black=fx('black'),width=fx('white')-black,steps=fx('poster'),sharp=fx('sharp')/100,split=fx('split')*.018;
-  const lum=new Uint8ClampedArray(cols*rows);
+  if(renderLum.length!==cols*rows)renderLum=new Uint8ClampedArray(cols*rows);
+  const lum=renderLum;
   const inverse=$('invert').checked,power=100/val('gamma'),sat=val('sat')/100,wave=val('wave')*.095,grain=val('grain')*.85;const contrast=val('contrast')/100, gain=val('gain');
+  const noisePhase=Math.floor(t*12)*13.7;
   for(let i=0;i<lum.length;i++){
     const k=4*i, gray=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];
-    const noise=grain?grain*Math.sin(127.1*i+Math.floor(t*12)*13.7)*Math.sin(i*3.23+1):0;
+    const noise=grain?grain*Math.sin(127.1*i+noisePhase)*Math.sin(i*3.23+1):0;
     const z=gray/255;
     let light=clamp(((gray-128)*contrast+128+gain+noise+low*(1-z)**2+high*z*z)*exposure*255/width-black*255/width);
     if(steps>1)light=255*Math.round(light*(steps-1)/255)/(steps-1);
     lum[i]=255*Math.pow((inverse?255-light:light)/255,power);
   }
-  if(sharp){const copy=lum.slice();for(let i=cols;i<lum.length-cols;i++)if(i%cols&&i%cols!==cols-1)lum[i]+=sharp*(4*copy[i]-copy[i-1]-copy[i+1]-copy[i-cols]-copy[i+cols])}
+  if(sharp){if(renderSharp.length!==lum.length)renderSharp=new Uint8ClampedArray(lum.length);renderSharp.set(lum);const copy=renderSharp;for(let i=cols;i<lum.length-cols;i++)if(i%cols&&i%cols!==cols-1)lum[i]+=sharp*(4*copy[i]-copy[i-1]-copy[i+1]-copy[i-cols]-copy[i+cols])}
+  const perfLum=perfFrames?performance.now():0;
   const angle=val('degrees')*Math.PI/180,cx=Math.cos(angle),cy=Math.sin(angle),mid=val('middle')/100,map=$('mapping').value,mix=val('strength')/100,flow=val('flow')/100;
   const ramp=Array.from($('chars').value||' .:-=+*#@');
   const mode=$('mode').selectedIndex, glitch=val('glitch')/100;
@@ -683,9 +716,13 @@ function render(){
   ctx.fillStyle=$('paper').value; ctx.fillRect(0,0,W,H);
   ctx.font='bold '+dy+'px '+family();
   ctx.textAlign='center'; ctx.textBaseline='middle'; lines=[];
+  const signedSat=inverse?-sat:sat;
+  const gradDen=Math.abs(cx)+Math.abs(cy);
+  const glitchPhase=Math.floor(t*13)*51;
+  let lastInk=null;
   for(let y=0;y<rows;y++){
     let line='';
-    const offset=wave*Math.sin(y*.28+t*3)+(Math.sin(93*y+Math.floor(t*13)*51)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*t)):0);
+    const offset=wave*Math.sin(y*.28+t*3)+(Math.sin(93*y+glitchPhase)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*t)):0);
     for(let x=0;x<cols;x++){
       const i=y*cols+x, k=i*4, l=lum[i];
       let c=ramp[Math.round(l/255*(ramp.length-1))];
@@ -695,25 +732,38 @@ function render(){
       }
       line+=c; if(c===' ')continue;
       const v=Math.min(255,l*1.3+30);
-      const base=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];
-      let rgb=tint?tint.map(a=>Math.round(a*v)):[pixels[k],pixels[k+1],pixels[k+2]].map(a=>Math.round(clamp((l+(inverse?-1:1)*(a-base)*sat)*1.12)));
+      let r,g,b;
+      if(tint){
+        r=Math.round(tint[0]*v);g=Math.round(tint[1]*v);b=Math.round(tint[2]*v);
+      }else{
+        const base=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];
+        r=Math.round(clamp((l+signedSat*(pixels[k]-base))*1.12));
+        g=Math.round(clamp((l+signedSat*(pixels[k+1]-base))*1.12));
+        b=Math.round(clamp((l+signedSat*(pixels[k+2]-base))*1.12));
+      }
       if(mode===5){
         const X=(x+.5)/cols-.5,Y=(y+.5)/rows-.5;
-        let u=map==='tone'?l/255:map==='radial'?Math.hypot(X,Y)*1.414:.5+(X*cx+Y*cy)/(Math.abs(cx)+Math.abs(cy));
+        let u=map==='tone'?l/255:map==='radial'?Math.hypot(X,Y)*1.414:.5+(X*cx+Y*cy)/gradDen;
         if(flow)u=.5-.5*Math.cos(Math.PI*(u+t*flow*.6));
         const j=u<mid?0:1,q=j?(u-mid)/(1-mid):u/mid;
-        rgb=rgb.map((v0,h)=>v0*(1-mix)+mix*v/255*(colors[j][h]*(1-q)+colors[j+1][h]*q));
+        const a=colors[j],z=colors[j+1],m=mix*v/255;
+        r=r*(1-mix)+m*(a[0]*(1-q)+z[0]*q);
+        g=g*(1-mix)+m*(a[1]*(1-q)+z[1]*q);
+        b=b*(1-mix)+m*(a[2]*(1-q)+z[2]*q);
       }
-      rgb[0]+=warm;rgb[2]-=warm;
-      if(split){ctx.fillStyle='rgba(255,45,95,.5)';ctx.fillText(c,(x+.5+offset-split)*dx,(y+.5)*dy,dx);ctx.fillStyle='rgba(42,220,255,.5)';ctx.fillText(c,(x+.5+offset+split)*dx,(y+.5)*dy,dx)}
-      ctx.fillStyle='rgb('+rgb.map(n=>Math.round(clamp(n))).join(',')+')';
+      r+=warm;b-=warm;
+      if(split){ctx.fillStyle='rgba(255,45,95,.5)';ctx.fillText(c,(x+.5+offset-split)*dx,(y+.5)*dy,dx);ctx.fillStyle='rgba(42,220,255,.5)';ctx.fillText(c,(x+.5+offset+split)*dx,(y+.5)*dy,dx);lastInk=null}
+      const ink='#'+renderHex[Math.round(clamp(r))]+renderHex[Math.round(clamp(g))]+renderHex[Math.round(clamp(b))];
+      if(ink!==lastInk){ctx.fillStyle=ink;lastInk=ink}
       ctx.fillText(c,(x+.5+offset)*dx,(y+.5)*dy,dx);
     }
     lines.push(line);
   }
+  const perfGlyph=perfFrames?performance.now():0;
   ctx.save();
   if(val('bloom')){
-    glow.canvas.width=Math.max(1,Math.round(W/9)); glow.canvas.height=Math.max(1,Math.round(H/9));
+    resizeLayer(glow,Math.max(1,Math.round(W/9)),Math.max(1,Math.round(H/9)));
+    glow.clearRect(0,0,glow.canvas.width,glow.canvas.height);
     glow.drawImage(view,0,0,glow.canvas.width,glow.canvas.height);
     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=Math.min(1,val('bloom')/100);
     ctx.drawImage(glow.canvas,0,0,W,H);
@@ -733,8 +783,16 @@ function render(){
   $('strip').lastElementChild.style.left=100*Math.min(1,t/(duration()||30))+'%';
   $('info').textContent=(english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag)+'  ·  '+W+' × '+H+' px  ·  '+cols+' × '+rows+(english?' characters':' znaków');
   timeline();
+  if(perfFrames){
+    const end=performance.now();
+    perfFrames.push({sample:perfSample-perfStart,lum:perfLum-perfSample,glyph:perfGlyph-perfLum,post:end-perfGlyph,total:end-perfStart,grid:cols+' × '+rows});
+    if(perfFrames.length>240)perfFrames.shift();
+    perfCount++;
+  }
 }
 function play(state){
+  if(typeof invalidatePreview==='function')invalidatePreview();
+  dirty=true;
   if(!state)soundtrack.pause();else if(ac&&ac.state==='suspended')ac.resume();if(state&&(pos()>=bounds()[1]||pos()<bounds()[0]))jump(bounds()[0]);
   playing=state; $('play').textContent=translate(state?'Pauza':'Odtwórz');
   if(state&&source===demo.canvas&&t>=DEMO_LENGTH){t=0;update();}
@@ -1128,10 +1186,10 @@ $('applyGrad').onclick=()=>gradient();$('original').onclick=()=>{$('mode').selec
 function refreshFields(){for(const r of P.querySelectorAll('[type=range]')){$(r.id+'Val').value=r.value;r.style.setProperty('--p',100*(r.value-r.min)/(r.max-r.min)+'%')}}
 P.addEventListener('input',e=>{
  if(panes[1].contains(e.target))gradient();
- if(panes[0].contains(e.target)&&!['startAt','endAt'].includes(e.target.id))drawSpeed();
+ if(panes[0].contains(e.target)&&!['startAt','endAt','mbps','mbpsPreset','fps'].includes(e.target.id))drawSpeed();
  refreshFields();update();
 });
-P.addEventListener('change',e=>{if(e.target.type==='number')e.target.value=number(e.target.id)});
+P.addEventListener('change',e=>{if(e.target.type==='number'&&e.target.id!=='mbps')e.target.value=number(e.target.id)});
 $('bypass').onclick=()=>{comparing=!comparing;$('bypass').classList.toggle('on',comparing);$('bypass').setAttribute('aria-pressed',comparing);update()};
 $('neutral').onclick=()=>{for(const r of panes[2].querySelectorAll('input'))r.value=r.defaultValue;if(comparing)$('bypass').click();refreshFields();update()};
 function initPro(){gradient(false);refreshFields();drawSpeed();$('tab0').onclick()}
@@ -1189,6 +1247,81 @@ $('rec').onclick=async()=>{
   }catch{cleanup();tell(error);}finally{$('rec').disabled=false;}
 };
 
+// Built with the original renderer and an isolated worker adapter.
+const PREVIEW_WORKER_SOURCE="'use strict';\nlet view=new OffscreenCanvas(2,2),ctx=view.getContext('2d',{alpha:false});\nconst sample=new OffscreenCanvas(1,1).getContext('2d',{willReadFrequently:true}),glow=new OffscreenCanvas(1,1).getContext('2d');\nconst demo={canvas:null};let source,t,comparing,colors,nameTag,english,lines=[],spec,orbit=true;\nconst mock={style:{},lastElementChild:{style:{}}};\nconst $=id=>spec.fields[id]||mock, val=id=>Number($(id).value), number=id=>{const e=$(id);return Math.max(+(e.min??0),Math.min(+(e.max??60),e.value===''?+e.defaultValue:+e.value))};\nconst rgbValues=()=>spec.ink, family=()=>spec.family, video=()=>false;\nconst bounds=()=>[0,1],elapsed=()=>spec.outT,duration=()=>spec.duration,timing=Array(201);\nfunction timeline(){} function planet(){} function knot(){}\nlet activeEngine='worker';\n// WebGL2 instanced glyph atlas. Preview only, with Canvas2D fallback.\nlet glyphGPU=null,gpuUnavailable=false;\nfunction makeGlyphGPU(){\n const surface=new OffscreenCanvas(2,2),gl=surface.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});\n if(!gl)throw Error('WebGL2 unavailable');\n function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}\n const program=gl.createProgram();\n gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es\n precision highp float;\n layout(location=0) in vec2 corner;\n layout(location=1) in vec2 pos;\n layout(location=2) in vec4 color;\n layout(location=3) in float index;\n uniform vec2 viewport;uniform vec2 tile;uniform vec2 atlas;\n out vec2 uv;out vec4 ink;\n void main(){vec2 p=pos+(corner-0.5)*tile;vec2 clip=p/viewport*2.0-1.0;gl_Position=vec4(clip.x,-clip.y,0,1);\n uv=(vec2(index*tile.x,0)+corner*tile)/atlas;ink=color;}`));\n gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es\n precision mediump float;\n in vec2 uv;in vec4 ink;uniform sampler2D glyphs;out vec4 outColor;\n void main(){float a=texture(glyphs,uv).a;outColor=vec4(ink.rgb,a*ink.a);}`));\n gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));\n const vao=gl.createVertexArray();gl.bindVertexArray(vao);\n const corners=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,0,1,1,0,1,1]),gl.STATIC_DRAW);\n gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);\n const instances=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instances);\n for(const [loc,n,offset] of [[1,2,0],[2,4,8],[3,1,24]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,28,offset);gl.vertexAttribDivisor(loc,1)}\n const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);\n gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);\n gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);\n let cacheKey='',glyphs=[],tw=0,th=0,index=new Map(),buffer=new Float32Array(0),count=0;\n const uniform=k=>gl.getUniformLocation(program,k);\n return {\n begin(W,H,dx,dy,font,ramp,split,maxCells){\n  if(split||gl.isContextLost()||ramp.some(c=>!/^[\\x20-\\x7e]$/.test(c)))return false;\n  glyphs=[...new Set([...ramp,'|','-','/','\\\\'])].filter(c=>c!==' ');\n  if(!glyphs.length)return false;\n  tw=Math.ceil(dx)+4;th=Math.ceil(dy*1.6)+4;\n  if(tw*glyphs.length>gl.getParameter(gl.MAX_TEXTURE_SIZE)||th>gl.getParameter(gl.MAX_TEXTURE_SIZE)||W>gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||H>gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))return false;\n  const key=[tw,th,dx,dy,font,glyphs.join('')].join('|');\n  if(surface.width!==W)surface.width=W;if(surface.height!==H)surface.height=H;\n  gl.useProgram(program);gl.bindVertexArray(vao);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);\n  if(cacheKey!==key){\n   const atlas=new OffscreenCanvas(tw*glyphs.length,th),g=atlas.getContext('2d');g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';\n   index=new Map();glyphs.forEach((c,i)=>{index.set(c,i);g.save();g.beginPath();g.rect(i*tw,0,tw,th);g.clip();g.fillText(c,(i+.5)*tw,th/2,dx);g.restore()});\n   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);cacheKey=key;\n  }\n  if(buffer.length\u003cmaxCells*7)buffer=new Float32Array(maxCells*7);count=0;\n  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);\n  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);\n  gl.uniform2f(uniform('viewport'),W,H);gl.uniform2f(uniform('tile'),tw,th);gl.uniform2f(uniform('atlas'),tw*glyphs.length,th);gl.uniform1i(uniform('glyphs'),0);return true;\n },\n glyph(c,x,y,r,g,b){const k=count*7;buffer[k]=x;buffer[k+1]=y;buffer[k+2]=Math.round(clamp(r))/255;buffer[k+3]=Math.round(clamp(g))/255;buffer[k+4]=Math.round(clamp(b))/255;buffer[k+5]=1;buffer[k+6]=index.get(c);count++},\n finish(target){gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.bufferData(gl.ARRAY_BUFFER,buffer.subarray(0,count*7),gl.DYNAMIC_DRAW);gl.drawArraysInstanced(gl.TRIANGLES,0,6,count);if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('GPU rendering failed');target.drawImage(surface,0,0)}\n };\n}\nfunction startGlyphGPU(...args){\n if(spec.engine!=='gpu'||gpuUnavailable)return false;\n try{glyphGPU??=makeGlyphGPU();return glyphGPU.begin(...args)}catch(e){gpuUnavailable=true;return false}\n}\n\nconst clamp=n=>Math.max(0,Math.min(255,n));\n// Reuse working storage; keep the exact grid and Canvas2D output.\nlet renderLum=new Uint8ClampedArray(0), renderSharp=new Uint8ClampedArray(0);\nconst renderHex=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'));\nfunction resizeLayer(ctx,w,h){\n  if(ctx.canvas.width!==w)ctx.canvas.width=w;\n  if(ctx.canvas.height!==h)ctx.canvas.height=h;\n}\n// Opt-in local diagnostic. No media or measurements leave the browser.\nlet perfFrames=null,perfCount=0,perfSince=0;\nfunction perfSummary(){\n  const frames=perfFrames||[];\n  const summarize=key=>{\n    const v=frames.map(f=>f[key]).sort((a,b)=>a-b);\n    const q=n=>v.length?Math.round(v[Math.floor((v.length-1)*n)]*100)/100:null;\n    return {median:q(.5),p95:q(.95)};\n  };\n  return {frames:perfCount,sampleCount:frames.length,elapsedMs:Math.round(performance.now()-perfSince),\n    sampleMs:summarize('sample'),luminanceMs:summarize('lum'),glyphMs:summarize('glyph'),postMs:summarize('post'),totalMs:summarize('total'),\n    lastGrid:frames.length?frames[frames.length-1].grid:null};\n}\nif(typeof window!=='undefined')window.ASCIIStudioPerformance=Object.freeze({\n  start(){perfFrames=[];perfCount=0;perfSince=performance.now();return 'Recording render timings locally (latest 240 frames).'},\n  snapshot(){return perfFrames?perfSummary():null},\n  stop(){if(!perfFrames)return null;const result=perfSummary();perfFrames=null;return result}\n});\nfunction render(){\n  if(typeof invalidatePreview==='function')invalidatePreview();\n  const perfStart=perfFrames?performance.now():0;\n  if(source===demo.canvas)orbit?planet():knot();\n  const w=source.videoWidth||source.naturalWidth||source.width, h=source.videoHeight||source.naturalHeight||source.height;\n  if(!w||!h||video()&&source.readyState\u003c2)return;\n  const scale=val('size')/Math.max(w,h);\n  const W=2*Math.max(1,Math.round(w*scale/2)), H=2*Math.max(1,Math.round(h*scale/2));\n  if(view.width!==W||view.height!==H){view.width=W;view.height=H;}\n  const cols=Math.max(1,Math.min(val('cols'),Math.floor(W/3),Math.round(600*W/H)));\n  const rows=Math.max(1,Math.round(H*cols/(W*1.85)));\n  const dx=W/cols, dy=H/rows;\n  resizeLayer(sample,cols,rows);\n  sample.fillStyle='black'; sample.fillRect(0,0,cols,rows);\n  sample.imageSmoothingQuality='high'; sample.save();if($('mirror').checked){sample.translate(cols,0);sample.scale(-1,1)}const fx=id=>comparing?+$(id).defaultValue:val(id);\n  const zoom=fx('zoom')/100;\n  sample.translate(cols*(.5+fx('panX')/200),rows*(.5+fx('panY')/200));\n  sample.scale(cols/w,rows/h);sample.rotate(fx('turn')*Math.PI/180);sample.scale(zoom,zoom);\n  if(fx('soft'))sample.filter='blur('+(fx('soft')*.038)+'px)';\n  sample.drawImage(source,-w/2,-h/2,w,h);sample.restore();\n  const pixels=sample.getImageData(0,0,cols,rows).data;\n  const perfSample=perfFrames?performance.now():0;\n  const exposure=2**(fx('expo')/100),warm=fx('temp')*.64,low=fx('dark'),high=fx('lights'),black=fx('black'),width=fx('white')-black,steps=fx('poster'),sharp=fx('sharp')/100,split=fx('split')*.018;\n  if(renderLum.length!==cols*rows)renderLum=new Uint8ClampedArray(cols*rows);\n  const lum=renderLum;\n  const inverse=$('invert').checked,power=100/val('gamma'),sat=val('sat')/100,wave=val('wave')*.095,grain=val('grain')*.85;const contrast=val('contrast')/100, gain=val('gain');\n  const noisePhase=Math.floor(t*12)*13.7;\n  for(let i=0;i\u003clum.length;i++){\n    const k=4*i, gray=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];\n    const noise=grain?grain*Math.sin(127.1*i+noisePhase)*Math.sin(i*3.23+1):0;\n    const z=gray/255;\n    let light=clamp(((gray-128)*contrast+128+gain+noise+low*(1-z)**2+high*z*z)*exposure*255/width-black*255/width);\n    if(steps>1)light=255*Math.round(light*(steps-1)/255)/(steps-1);\n    lum[i]=255*Math.pow((inverse?255-light:light)/255,power);\n  }\n  if(sharp){if(renderSharp.length!==lum.length)renderSharp=new Uint8ClampedArray(lum.length);renderSharp.set(lum);const copy=renderSharp;for(let i=cols;i\u003clum.length-cols;i++)if(i%cols&&i%cols!==cols-1)lum[i]+=sharp*(4*copy[i]-copy[i-1]-copy[i+1]-copy[i-cols]-copy[i+cols])}\n  const perfLum=perfFrames?performance.now():0;\n  const angle=val('degrees')*Math.PI/180,cx=Math.cos(angle),cy=Math.sin(angle),mid=val('middle')/100,map=$('mapping').value,mix=val('strength')/100,flow=val('flow')/100;\n  const ramp=Array.from($('chars').value||' .:-=+*#@');\n  const mode=$('mode').selectedIndex, glitch=val('glitch')/100;\n  const edges=$('edges').checked, tint=[null,[1,1,1],[.43,1,.54],[1,.65,.25],rgbValues().map(a=>a/255)][mode];\n  ctx.fillStyle=$('paper').value; ctx.fillRect(0,0,W,H);\n  ctx.font='bold '+dy+'px '+family();\n  ctx.textAlign='center'; ctx.textBaseline='middle'; lines=[];\n  const signedSat=inverse?-sat:sat;\n  const gradDen=Math.abs(cx)+Math.abs(cy);\n  const glitchPhase=Math.floor(t*13)*51;\n  let lastInk=null;\n  const useGPU=startGlyphGPU(W,H,dx,dy,ctx.font,ramp,split,cols*rows);\n  for(let y=0;y\u003crows;y++){\n    let line='';\n    const offset=wave*Math.sin(y*.28+t*3)+(Math.sin(93*y+glitchPhase)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*t)):0);\n    for(let x=0;x\u003ccols;x++){\n      const i=y*cols+x, k=i*4, l=lum[i];\n      let c=ramp[Math.round(l/255*(ramp.length-1))];\n      if(edges&&x>0&&x\u003ccols-1&&y>0&&y\u003crows-1){\n        const gx=lum[i+1]-lum[i-1], gy=(lum[i+cols]-lum[i-cols])/1.85;\n        if(gx*gx+gy*gy>7200&&l>45)c=Math.abs(gx)>2*Math.abs(gy)?'|':Math.abs(gy)>2*Math.abs(gx)?'-':gx*gy>0?'/':'\\\\';\n      }\n      line+=c; if(c===' ')continue;\n      const v=Math.min(255,l*1.3+30);\n      let r,g,b;\n      if(tint){\n        r=Math.round(tint[0]*v);g=Math.round(tint[1]*v);b=Math.round(tint[2]*v);\n      }else{\n        const base=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];\n        r=Math.round(clamp((l+signedSat*(pixels[k]-base))*1.12));\n        g=Math.round(clamp((l+signedSat*(pixels[k+1]-base))*1.12));\n        b=Math.round(clamp((l+signedSat*(pixels[k+2]-base))*1.12));\n      }\n      if(mode===5){\n        const X=(x+.5)/cols-.5,Y=(y+.5)/rows-.5;\n        let u=map==='tone'?l/255:map==='radial'?Math.hypot(X,Y)*1.414:.5+(X*cx+Y*cy)/gradDen;\n        if(flow)u=.5-.5*Math.cos(Math.PI*(u+t*flow*.6));\n        const j=u\u003cmid?0:1,q=j?(u-mid)/(1-mid):u/mid;\n        const a=colors[j],z=colors[j+1],m=mix*v/255;\n        r=r*(1-mix)+m*(a[0]*(1-q)+z[0]*q);\n        g=g*(1-mix)+m*(a[1]*(1-q)+z[1]*q);\n        b=b*(1-mix)+m*(a[2]*(1-q)+z[2]*q);\n      }\n      r+=warm;b-=warm;\n      if(split){ctx.fillStyle='rgba(255,45,95,.5)';ctx.fillText(c,(x+.5+offset-split)*dx,(y+.5)*dy,dx);ctx.fillStyle='rgba(42,220,255,.5)';ctx.fillText(c,(x+.5+offset+split)*dx,(y+.5)*dy,dx);lastInk=null}\n      if(useGPU){glyphGPU.glyph(c,(x+.5+offset)*dx,(y+.5)*dy,r,g,b);continue}\n      const ink='#'+renderHex[Math.round(clamp(r))]+renderHex[Math.round(clamp(g))]+renderHex[Math.round(clamp(b))];\n      if(ink!==lastInk){ctx.fillStyle=ink;lastInk=ink}\n      ctx.fillText(c,(x+.5+offset)*dx,(y+.5)*dy,dx);\n    }\n    lines.push(line);\n  }\n  if(useGPU){glyphGPU.finish(ctx);activeEngine='webgl2'}\n  const perfGlyph=perfFrames?performance.now():0;\n  ctx.save();\n  if(val('bloom')){\n    resizeLayer(glow,Math.max(1,Math.round(W/9)),Math.max(1,Math.round(H/9)));\n    glow.clearRect(0,0,glow.canvas.width,glow.canvas.height);\n    glow.drawImage(view,0,0,glow.canvas.width,glow.canvas.height);\n    ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=Math.min(1,val('bloom')/100);\n    ctx.drawImage(glow.canvas,0,0,W,H);\n  }\n  ctx.restore();\n  if(val('crt')){\n    ctx.fillStyle='rgba(0,0,0,'+val('crt')/115+')';\n    for(let y=0;y\u003cH;y+=4)ctx.fillRect(0,y,W,1);\n  }\n  if(val('vig')){\n    ctx.save();ctx.scale(W,H);const shade=ctx.createRadialGradient(.5,.5,.16,.5,.5,.7);\n    shade.addColorStop(0,'transparent');shade.addColorStop(1,'rgba(0,0,0,'+val('vig')/100+')');ctx.fillStyle=shade;ctx.fillRect(0,0,1,1);ctx.restore();\n  }\n  const [a0,b0]=bounds(),outT=elapsed((t-a0)/(b0-a0)),fi=number('fadeIn'),fo=number('fadeOut');\n  const opacity=1-Math.max(0,Math.min(1,fi?outT/fi:1,fo?(timing[200]-outT)/fo:1));\n  if(opacity){ctx.fillStyle='rgba(0,0,0,'+opacity+')';ctx.fillRect(0,0,W,H)}\n  $('strip').lastElementChild.style.left=100*Math.min(1,t/(duration()||30))+'%';\n  $('info').textContent=(english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag)+'  ·  '+W+' × '+H+' px  ·  '+cols+' × '+rows+(english?' characters':' znaków');\n  timeline();\n  if(perfFrames){\n    const end=performance.now();\n    perfFrames.push({sample:perfSample-perfStart,lum:perfLum-perfSample,glyph:perfGlyph-perfLum,post:end-perfGlyph,total:end-perfStart,grid:cols+' × '+rows});\n    if(perfFrames.length>240)perfFrames.shift();\n    perfCount++;\n  }\n}\n\nself.onmessage=async e=>{\n const m=e.data;\n if(m.type!=='render'&&m.type!=='export')return;\n const start=performance.now();spec=m.snapshot;source=m.bitmap;\n ({t,comparing,colors,nameTag,english}=spec);timing[200]=spec.clipTime;mock.textContent='';\n activeEngine='worker';\n try{\n  if(Number(spec.comparing?spec.fields.soft.defaultValue:spec.fields.soft.value)>0&&!('filter' in sample))throw Error('Worker canvas blur unavailable');\n  try{render()}catch(error){\n   if(spec.engine!=='gpu')throw error;\n   spec.engine='worker';activeEngine='worker';gpuUnavailable=true;render();\n  }\n  if(m.type==='export'){\n    const blob=m.kind==='txt'?new Blob([lines.join('\\n')],{type:'text/plain;charset=utf-8'}):await view.convertToBlob({type:'image/png'});\n    self.postMessage({ticket:m.ticket,blob});return;\n  }\n  const bitmap=view.transferToImageBitmap();\n  self.postMessage({ticket:m.ticket,epoch:spec.epoch,revision:spec.revision,width:view.width,height:view.height,lines,info:mock.textContent,bitmap,engine:activeEngine,ms:performance.now()-start,sent:m.sent},[bitmap]);\n }catch(e){self.postMessage({ticket:m.ticket,error:String(e)})}\n finally{source.close();source=null}\n};\n";
+const previewStats={mode:'canvas',submitted:0,presented:0,discarded:0,failed:0,workerMs:0,queueMs:0};
+let previewWorker=null,previewBusy=false,previewEpoch=0,previewSeq=0,previewTicket=0,previewTimeout=0,previewBroken=false;
+function invalidatePreview(){previewEpoch++}
+function showEngine(mode,reason=''){
+ const actual={canvas:'Canvas 2D',worker:'Worker / Canvas 2D','webgl2':'WebGL 2 / GPU'}[mode]||mode;
+ const el=$('previewStatus');
+ if(el.textContent!==actual)el.textContent=actual;
+ el.title=reason;previewStats.mode=mode;previewStats.reason=reason;
+}
+function previewMode(){return $('previewEngine').value}
+function previewFallback(reason){
+ clearTimeout(previewTimeout);previewWorker?.terminate();previewWorker=null;previewBusy=false;
+ previewBroken=true;previewStats.failed++;showEngine('canvas',String(reason));dirty=true;
+}
+// Built-in system font names resolve in worker canvas; document-registered FontFace IDs do not.
+const workerFonts=new Set(['Consolas','Courier New','Lucida Console','monospace']);
+function previewAllowed(){
+ return !previewBroken&&previewMode()!=='canvas'&&workerFonts.has($('font').value)&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'&&typeof createImageBitmap==='function'&&!recorder&&!preparing;
+}
+function ensurePreviewWorker(){
+ if(previewWorker)return true;
+ try{
+  const url=URL.createObjectURL(new Blob([PREVIEW_WORKER_SOURCE],{type:'text/javascript'}));
+  try{previewWorker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  const active=previewWorker;
+  previewWorker.onerror=e=>{if(previewWorker===active)previewFallback(e.message||'Worker unavailable')};
+  previewWorker.onmessage=async e=>{
+   if(previewWorker!==active){e.data.bitmap?.close();return}
+   const m=e.data;
+   if(m.ticket!==previewTicket){m.bitmap?.close();return}
+   clearTimeout(previewTimeout);previewBusy=false;
+   if(m.error){previewFallback(m.error);return}
+   if(m.epoch!==previewEpoch||m.revision!==sourceRevision||recorder||preparing||!previewAllowed()){m.bitmap?.close();previewStats.discarded++;dirty=true;return}
+   try{
+    if(view.width!==m.width)view.width=m.width;if(view.height!==m.height)view.height=m.height;
+    ctx.drawImage(m.bitmap,0,0);lines=m.lines;
+    $('info').textContent=m.info;
+    previewStats.presented++;showEngine(m.engine,previewMode()!=='worker'&&m.engine==='worker'?'Selected backend unavailable / unsupported effect; safe fallback.':'');previewStats.workerMs=m.ms;
+    previewStats.queueMs=performance.now()-m.sent;
+   }catch(err){previewFallback(err)}
+   finally{m.bitmap?.close()}
+  };
+  return true;
+ }catch(err){previewFallback(err);return false}
+}
+const previewFields='size cols mirror zoom panX panY turn soft expo temp dark lights black white poster sharp split invert gamma sat wave grain contrast gain degrees middle mapping strength flow chars mode glitch edges paper bloom crt vig fadeIn fadeOut font ink'.split(' ');
+function previewSnapshot(){
+ const fields={};for(const id of previewFields){const el=$(id);fields[id]={value:el.value,defaultValue:el.defaultValue,checked:el.checked,selectedIndex:el.selectedIndex,min:el.min,max:el.max}}
+ const b=bounds();return {fields,t,comparing,colors:colors.map(x=>x.slice()),ink:rgbValues(),family:family(),outT:elapsed((t-b[0])/(b[1]-b[0])),duration:duration(),clipTime:timing[200],nameTag:english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag,english,epoch:previewEpoch,revision:sourceRevision,engine:previewMode()};
+}
+function renderPreview(){
+ if(!previewAllowed()||perfFrames||!ensurePreviewWorker()){showEngine('canvas',previewBroken?previewStats.reason:recorder||preparing?'Recording / export':!workerFonts.has($('font').value)?'Document font':perfFrames?'CPU profiling':'');render();return}
+ $('strip').lastElementChild.style.left=100*Math.min(1,t/(duration()||30))+'%';
+ timeline();
+ if(previewBusy){return}
+ if(video()&&(source.readyState<2||source.seeking))return;
+ previewBusy=true;const ticket=++previewSeq;previewTicket=ticket;const snapshot=previewSnapshot();const sent=performance.now();
+ previewStats.submitted++;previewTimeout=setTimeout(()=>previewFallback('Preview timeout'),12000);
+ // Capture one frame only; subsequent input is coalesced by the tick loop.
+ try{if(source===demo.canvas)orbit?planet():knot();
+  createImageBitmap(source).then(bitmap=>{
+   if(ticket!==previewTicket||!previewWorker||snapshot.epoch!==previewEpoch||snapshot.revision!==sourceRevision||recorder||preparing){
+    bitmap.close();if(ticket===previewTicket){clearTimeout(previewTimeout);previewBusy=false;dirty=true}return;
+   }
+   try{previewWorker.postMessage({type:'render',ticket,snapshot,bitmap,sent},[bitmap])}catch(e){bitmap.close();previewFallback(e)}
+  },e=>{if(ticket===previewTicket&&previewBusy)previewFallback(e)});
+ }catch(e){previewFallback(e)}
+}
+$('previewEngine').onchange=()=>{
+ clearTimeout(previewTimeout);previewWorker?.terminate();previewWorker=null;previewBusy=false;previewTicket=++previewSeq;
+ previewBroken=false;invalidatePreview();dirty=true;
+};
+window.ASCIIStudioPreview=Object.freeze({snapshot:()=>({...previewStats,busy:previewBusy}),reset:()=>{previewBroken=false;dirty=true}});
 let last=0;
 function tick(now){
   if(dirty||now-last>=1000/(recorder?val('fps'):30)-1){
@@ -1203,7 +1336,7 @@ function tick(now){
     }
     if(playing&&!scrubbing&&t>=b){t=b;finishClip();if(video()&&!playing&&source.currentTime>b)source.currentTime=b}
     syncSound();
-    if(playing&&!video()&&source!==demo.canvas)timeline();if(dirty||recorder||playing&&(video()||source===demo.canvas||val('glitch')||val('wave')||val('grain')||val('flow')||val('fadeIn')||val('fadeOut')))render();
+    if(playing&&!video()&&source!==demo.canvas)timeline();if(dirty||recorder||playing&&(video()||source===demo.canvas||val('glitch')||val('wave')||val('grain')||val('flow')||val('fadeIn')||val('fadeOut')))renderPreview();
     dirty=false;last=now;
   }
   requestAnimationFrame(tick);
