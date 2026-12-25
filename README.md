@@ -21,7 +21,7 @@ ASCII Studio transforms images and video into customizable ASCII compositions. I
 
 | Workspace | Capabilities |
 | --- | --- |
-| ASCII rendering | Character-based rendering, font selection and live previews |
+| ASCII rendering | Character-based rendering, font selection, worker preview and optional WebGL 2 beta |
 | Color | Original, monochrome, phosphor, amber, RGB and gradient modes |
 | Motion | Timeline trimming, playback and manual or preset speed ramps |
 | Effects | Bloom and advanced visual adjustments |
@@ -65,6 +65,17 @@ No `npm install` is needed. The build produces standalone HTML in `dist/` and a 
 ### Host on GitHub Pages
 
 Select **Settings → Pages → Source → GitHub Actions**. The included Pages workflow builds and deploys `web/` on pushes to `main`. For local preview, run `python -m http.server 8000 --directory web` and open `http://localhost:8000`.
+
+## Preview performance
+
+In the editor, choose **Preview engine**:
+- **Auto / Worker** (default): renders the built-in system-font preview off the main thread where supported, keeping only one frame in flight and discarding stale frames.
+- **WebGL 2 (Beta)**: experimental GPU glyph atlas for supported characters and effects; falls back safely to the worker or Canvas 2D.
+- **Canvas 2D**: synchronous reference renderer, also used automatically by custom or document-registered fonts, diagnostics and recording.
+
+The optimized CPU renderer reuses buffers and avoids repeated canvas resizes and per-character allocations. All three modes retain the selected grid and output dimensions. PNG, TXT and video recording retain the synchronous reference path. Video target bitrate is still configurable from 1–100 Mb/s. Browser performance varies by device; neither FPS nor exact encoder bitrate is guaranteed.
+
+For local diagnostics, call `ASCIIStudioPreview.snapshot()` in the browser console. Use `ASCIIStudioPerformance.start()` and `ASCIIStudioPerformance.stop()` for opt-in CPU render timings. Nothing is transmitted.
 
 ## ASCII Copilot
 
@@ -144,9 +155,10 @@ node scripts/build.cjs
 node scripts/build.cjs --check
 node tests/regression.cjs
 node tests/bitrate-unit.cjs
+node tests/preview-scheduler.cjs
 ```
 
-The check verifies that generated files match the sources. Regression tests use a temporary browser profile and local HTTP server; set `ASCII_BROWSER` to select another compatible browser executable.
+The check verifies that generated files match the sources. Optional native Canvas2D parity tests: install `@napi-rs/canvas` locally and run `node tests/performance.cjs --verify-only` and `node tests/web-worker.cjs`. Real browser tests: use Playwright with Chromium and run `node tests/web-preview-smoke.cjs` and `node tests/bitrate-smoke.cjs`. These optional test packages are not runtime or build dependencies. Regression tests use a temporary browser profile and local HTTP server; set `ASCII_BROWSER` to select another compatible browser executable.
 
 ## Project status
 

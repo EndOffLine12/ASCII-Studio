@@ -1,4 +1,6 @@
 function play(state){
+  if(typeof invalidatePreview==='function')invalidatePreview();
+  dirty=true;
   if(!state)soundtrack.pause();else if(ac&&ac.state==='suspended')ac.resume();if(state&&(pos()>=bounds()[1]||pos()<bounds()[0]))jump(bounds()[0]);
   playing=state; $('play').textContent=translate(state?'Pauza':'Odtwórz');
   if(state&&source===demo.canvas&&t>=DEMO_LENGTH){t=0;update();}

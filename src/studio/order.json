@@ -15,6 +15,7 @@
   "audio.js",
   "advanced-effects.js",
   "recording.js",
+  "preview.js",
   "loop.js",
   "glass.js",
   "locale.js",

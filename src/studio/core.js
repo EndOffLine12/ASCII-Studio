@@ -19,6 +19,7 @@ function update(){
   for(const [id] of controls) $(id+'Out').value=val(id);
   $('sample').style.fontFamily=family();
   for(const [id] of controls){const el=$(id);el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min)+'%')}
+  if(typeof invalidatePreview==='function')invalidatePreview();
   dirty=true;
 }
 $('reset').onclick=()=>{
