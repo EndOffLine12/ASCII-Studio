@@ -19,3 +19,20 @@ for(const [id,k] of [['leftGrip',0],['rightGrip',1]]){
 
 
 $('fps').value='30';$('mbps').value='12';
+const bitrateField=$('mbps'), bitratePreset=$('mbpsPreset');
+function syncBitratePreset(){
+  const value=bitrateField.value;
+  bitratePreset.value=[...bitratePreset.options].some(o=>o.value===value)?value:'custom';
+  $('bitrateCustom').hidden=bitratePreset.value!=='custom';
+}
+bitratePreset.onchange=()=>{
+  const custom=bitratePreset.value==='custom';
+  $('bitrateCustom').hidden=!custom;
+  if(custom){bitrateField.focus();bitrateField.select()}
+  else bitrateField.value=bitratePreset.value;
+};
+function requestedBitrate(){
+  const value=bitrateField.valueAsNumber;
+  return bitrateField.validity.valid&&Number.isFinite(value)?Math.round(value*1000000):null;
+}
+syncBitratePreset();
