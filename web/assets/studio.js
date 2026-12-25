@@ -500,6 +500,23 @@ for(const [id,k] of [['leftGrip',0],['rightGrip',1]]){
 
 
 $('fps').value='30';$('mbps').value='12';
+const bitrateField=$('mbps'), bitratePreset=$('mbpsPreset');
+function syncBitratePreset(){
+  const value=bitrateField.value;
+  bitratePreset.value=[...bitratePreset.options].some(o=>o.value===value)?value:'custom';
+  $('bitrateCustom').hidden=bitratePreset.value!=='custom';
+}
+bitratePreset.onchange=()=>{
+  const custom=bitratePreset.value==='custom';
+  $('bitrateCustom').hidden=!custom;
+  if(custom){bitrateField.focus();bitrateField.select()}
+  else bitrateField.value=bitratePreset.value;
+};
+function requestedBitrate(){
+  const value=bitrateField.valueAsNumber;
+  return bitrateField.validity.valid&&Number.isFinite(value)?Math.round(value*1000000):null;
+}
+syncBitratePreset();
 function number(id){const e=$(id);return Math.max(+e.min,Math.min(+e.max,e.value===''?+e.defaultValue:+e.value))}
 function bounds(){
  const d=duration()||30;
@@ -677,6 +694,8 @@ function stop(){if(recorder&&recorder.state!=='inactive'){finishing=true;play(fa
 $('rec').onclick=async()=>{
   if(recorder)return stop();
   if(preparing)return;
+  const bitrate=requestedBitrate();
+  if(bitrate===null){tell(tr('Wpisz poprawny bitrate (1–'+bitrateField.max+' Mb/s).','Enter a valid bitrate (1–'+bitrateField.max+' Mb/s).'));return}
   if(soundURL&&!audioReady){tell(tr('Poczekaj na wczytanie dźwięku.','Wait for the audio file to load.'));return}const withAudio=audioReady&&val('volume')>0;
   let mimeType=codec.value;
   if(withAudio){
@@ -691,7 +710,7 @@ $('rec').onclick=async()=>{
     stream?.getTracks().forEach(track=>track.stop());
     recorder=null;preparing=false;finishing=false;lock(false);play(false);
   };
-  const error='Nie udało się nagrać w '+label+'. Wybierz inny kodek lub mniejszą rozdzielczość.';
+  const error='Nie udało się nagrać w '+label+'. Wybierz inny kodek, niższy bitrate lub mniejszą rozdzielczość.';
   try{
     preparing=true;lock(true);$('rec').disabled=true;play(false);
     if(ac)await ac.resume();
@@ -700,7 +719,7 @@ $('rec').onclick=async()=>{
     render(); const chunks=[];
     stream=view.captureStream(val('fps'));
     if(withAudio)stream.addTrack(audioBus.stream.getAudioTracks()[0].clone());
-    const active=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:val("mbps")*1000000});
+    const active=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:bitrate});
     recorder=active;
     active.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
     active.onerror=()=>{failed=true;tell(error);};
@@ -852,13 +871,13 @@ const studioSettings = (() => {
     ...controls.map(([id])=>id),
     'expo','temp','dark','lights','black','white','sharp','poster','soft','split','zoom','turn','panX','panY',
     'degrees','middle','flow','strength',
-    'startAt','endAt','v0','v1','v2','fadeIn','fadeOut','volume','offsetAudio','audioIn','audioOut'
+    'startAt','endAt','v0','v1','v2','fadeIn','fadeOut','volume','offsetAudio','audioIn','audioOut','mbps'
   ];
   for (const id of numberFields) catalog[id] = { type:'number' };
   for (const id of ['edges','invert','mirror','loopClip']) catalog[id] = { type:'boolean' };
   for (const id of ['ink','paper','color0','color1','color2']) catalog[id] = { type:'color' };
   for (const id of ['mapping','scheme','ramp','font','codec']) catalog[id] = { type:'select' };
-  for (const id of ['size','fps','mbps']) catalog[id] = { type:'numeric-select' };
+  for (const id of ['size','fps']) catalog[id] = { type:'numeric-select' };
   catalog.mode = { type:'mode' };
   catalog.chars = { type:'characters' };
   catalog.trimEnabled = { type:'boolean', virtual:true };
@@ -992,6 +1011,7 @@ const studioSettings = (() => {
       else if(kind==='boolean') $(id).checked=target[id];
       else $(id).value=String(target[id]);
     }
+    syncBitratePreset();
     cut=target.trimEnabled;
     points=clone(target.speedPoints);activePoint=Math.min(activePoint,Math.max(0,points.length-1));
     setInk(target.ink,false);gradient(false);refreshFields();drawSpeed();timeline();update();
