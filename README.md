@@ -26,7 +26,7 @@ ASCII Studio transforms images and video into customizable ASCII compositions. I
 | Motion | Timeline trimming, playback and manual or preset speed ramps |
 | Effects | Bloom and advanced visual adjustments |
 | Audio | Audio import and recording workflow |
-| Export | TXT, PNG and browser-dependent video recording |
+| Export | TXT, PNG and browser-dependent video recording; custom target bitrate 1–100 Mb/s |
 | Cosmic interface | Animated ASCII galaxy, standalone wallpaper and bilingual FAQ |
 | ASCII Copilot | Local contextual assistance and an animated liquid droplet launcher |
 
@@ -143,6 +143,7 @@ JavaScript is concatenated into a classic script to preserve `file://` compatibi
 node scripts/build.cjs
 node scripts/build.cjs --check
 node tests/regression.cjs
+node tests/bitrate-unit.cjs
 ```
 
 The check verifies that generated files match the sources. Regression tests use a temporary browser profile and local HTTP server; set `ASCII_BROWSER` to select another compatible browser executable.

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — repository organization
+## Unreleased
+
+- Added custom video export target bitrate (1–100 Mb/s), 80 Mb/s preset, bilingual controls and validation.
+- Kept 12 Mb/s as the default.
+
+### Repository organization
 
 - Moved generated pages to `dist/` and the build script to `scripts/`.
 - Organized documentation and added contribution and issue templates.

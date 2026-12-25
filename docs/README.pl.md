@@ -80,3 +80,7 @@ W kolejnym etapie planowany jest zwijany panel płynnej kropli z animacją w obi
 ## Wersja internetowa
 
 Skrypt generuje również `web/` z osobnymi plikami CSS i JS. W GitHub Settings → Pages wybierz GitHub Actions. Lokalnie: `python -m http.server 8000 --directory web`.
+
+### Własny bitrate eksportu
+
+W zaawansowanych ustawieniach montażu wybierz 6, 12 (domyślnie), 24, 40, 80 Mb/s lub wpisz własną wartość od 1 do 100 Mb/s (również ułamkową). Jest to docelowy bitrate wideo; kodek lub przeglądarka mogą go ograniczyć.
