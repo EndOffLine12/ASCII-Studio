@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="pl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040611">
+<meta name="color-scheme" content="dark">
 <title>ASCII Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2345DFC3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239675FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23101317%22%2F%3E%3Cpath%20d%3D%22M22%2017H13V47H22M42%2017H51V47H42M37%2016L27%2048%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="assets/studio.css"><canvas id="sky" aria-hidden="true"></canvas>
 <header>
 <strong><b class="logo" aria-hidden="true">[<i>/</i>]</b>ASCII <span>Studio</span></strong>
@@ -14,7 +17,7 @@
 </div></header>
 <main><section>
 <div class="row"><b>●</b><span id="info"></span><button class="push" id="demo">Zmień demo</button></div>
-<div id="stage"><canvas id="view"></canvas></div>
+<div id="stage"><canvas id="view"></canvas><button id="fullExit" type="button" hidden><span class="pl">✕ Zamknij pełny ekran</span><span class="en">✕ Exit full screen</span></button></div>
 <footer>
 <button id="play">Pauza</button>
 <input aria-label="Pozycja na osi czasu" type="range" id="seek" min="0" max="1" step=".001" value="0" disabled>
