@@ -15,10 +15,10 @@ $('applyGrad').onclick=()=>gradient();$('original').onclick=()=>{$('mode').selec
 function refreshFields(){for(const r of P.querySelectorAll('[type=range]')){$(r.id+'Val').value=r.value;r.style.setProperty('--p',100*(r.value-r.min)/(r.max-r.min)+'%')}}
 P.addEventListener('input',e=>{
  if(panes[1].contains(e.target))gradient();
- if(panes[0].contains(e.target)&&!['startAt','endAt'].includes(e.target.id))drawSpeed();
+ if(panes[0].contains(e.target)&&!['startAt','endAt','mbps','mbpsPreset','fps'].includes(e.target.id))drawSpeed();
  refreshFields();update();
 });
-P.addEventListener('change',e=>{if(e.target.type==='number')e.target.value=number(e.target.id)});
+P.addEventListener('change',e=>{if(e.target.type==='number'&&e.target.id!=='mbps')e.target.value=number(e.target.id)});
 $('bypass').onclick=()=>{comparing=!comparing;$('bypass').classList.toggle('on',comparing);$('bypass').setAttribute('aria-pressed',comparing);update()};
 $('neutral').onclick=()=>{for(const r of panes[2].querySelectorAll('input'))r.value=r.defaultValue;if(comparing)$('bypass').click();refreshFields();update()};
 function initPro(){gradient(false);refreshFields();drawSpeed();$('tab0').onclick()}
