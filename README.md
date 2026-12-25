@@ -191,6 +191,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [CHANGELO
 
 A formal source license is not included in this archive. The intended direction is non-commercial community development; this statement is not a license grant. Do not assume permission for redistribution or commercial use without the applicable license or authorization.
 
+## Contributors & Acknowledgements
+
+- **EndOffLine12** — Creator, project owner and lead designer.
+- **OpenAI — ChatGPT & Codex** — AI-assisted development, architecture, debugging and documentation.
+
+ASCII Studio is independently developed with the assistance of OpenAI tools. It is not an official OpenAI product.
+
 ---
 
 <div align="center">
