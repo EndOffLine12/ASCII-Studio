@@ -84,3 +84,7 @@ Skrypt generuje również `web/` z osobnymi plikami CSS i JS. W GitHub Settings 
 ### Własny bitrate eksportu
 
 W zaawansowanych ustawieniach montażu wybierz 6, 12 (domyślnie), 24, 40, 80 Mb/s lub wpisz własną wartość od 1 do 100 Mb/s (również ułamkową). Jest to docelowy bitrate wideo; kodek lub przeglądarka mogą go ograniczyć.
+
+### Optymalizacja podglądu
+
+Silnik podglądu: Auto / Worker (domyślny), WebGL 2 (Beta), Canvas 2D. Worker nie kolejkowuje wielu klatek i odrzuca nieaktualne wyniki. Czcionki importowane lub zarejestrowane przez dokument oraz eksport korzystają z referencyjnego Canvas 2D. WebGL 2 jest opcjonalny; przy braku wsparcia nastąpi powrót do bezpiecznego silnika. Nie obniżamy automatycznie rozdzielczości ani liczby kolumn. Faktyczne FPS zależą od sprzętu i efektów.
