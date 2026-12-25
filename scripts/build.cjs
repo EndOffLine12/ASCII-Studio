@@ -10,7 +10,7 @@ function bundle(name) {
   let js = name === 'studio' ? order.map(f => read('studio/' + f)).join('') :
     read(name + '/main.js').replace('/* @galaxy */', () => galaxy);
   vm.compileFunction(js, [], { filename: name + '.bundle.js' });
-  return read(name + '/template.html').replace('</head>', () => iconLink + '\n</head>')
+  return read(name + '/template.html').replace('</title>', () => '</title>\n' + iconLink)
     .replace('<!-- @style -->', () => read(name + '/style.css') + (name === 'studio' ? read('studio/copilot.css') : ''))
     .replace('<!-- @guide -->', () => guide)
     .replace('<!-- @copilot -->', () => name === 'studio' ? read('studio/copilot.html') : '')
@@ -47,7 +47,7 @@ for (const [file, name] of Object.entries(outputs)) {
   const css = read(name + '/style.css') + (name === 'studio' ? read('studio/copilot.css') : '');
   const js = name === 'studio' ? order.map(f => read('studio/' + f)).join('') :
     read(name + '/main.js').replace('/* @galaxy */', () => galaxy);
-  const html = read(name + '/template.html').replace('</head>', () => iconLink + '\n</head>')
+  const html = read(name + '/template.html').replace('</title>', () => '</title>\n' + iconLink)
     .replace('<style><!-- @style --></style>', `<link rel="stylesheet" href="assets/${name}.css">`)
     .replace('<!-- @guide -->', () => guide)
     .replace('<!-- @copilot -->', () => name === 'studio' ? read('studio/copilot.html') : '')
