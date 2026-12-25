@@ -24,6 +24,9 @@ jobs:
       - run: node scripts/build.cjs
       - run: node scripts/build.cjs --check
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN || github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
