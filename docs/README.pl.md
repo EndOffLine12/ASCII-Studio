@@ -76,3 +76,7 @@ W kolejnym etapie planowany jest zwijany panel płynnej kropli z animacją w obi
 - Moduły: src/studio/copilot.html, src/studio/copilot.css, src/studio/copilot-panel.js. Build nadal tworzy samodzielny HTML bez instalowania pakietów lub zależności sieciowych.
 - Panel nie wykonuje zmian parametrów. Nie podłączono modelu, API ani generatora obrazów. Zmiany zatwierdzane przez użytkownika, historia operacji AI i porównanie obrazu przed/po są kolejnymi etapami; fundament z etapu 1 pozostaje dostępny.
 - Test: node tests/regression.cjs — porównanie z wersją bazową, testy panelu oraz blokady podczas eksportu.
+
+## Wersja internetowa
+
+Skrypt generuje również `web/` z osobnymi plikami CSS i JS. W GitHub Settings → Pages wybierz GitHub Actions. Lokalnie: `python -m http.server 8000 --directory web`.

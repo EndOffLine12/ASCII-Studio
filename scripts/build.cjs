@@ -27,3 +27,32 @@ for (const [file, name] of Object.entries(outputs)) {
     fs.writeFileSync(location, built, 'utf8'); console.log(file + ' built');
   }
 }
+
+// Web build: same classic script and CSS cascade, served as separate assets.
+const web = path.join(root, 'web');
+function emit(relative, content) {
+  const target = path.join(web, relative);
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) {
+      console.error('web/' + relative + ' differs from source'); process.exitCode = 1;
+    }
+  } else {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content, 'utf8');
+  }
+}
+for (const [file, name] of Object.entries(outputs)) {
+  const css = read(name + '/style.css') + (name === 'studio' ? read('studio/copilot.css') : '');
+  const js = name === 'studio' ? order.map(f => read('studio/' + f)).join('') :
+    read(name + '/main.js').replace('/* @galaxy */', () => galaxy);
+  const html = read(name + '/template.html')
+    .replace('<style><!-- @style --></style>', `<link rel="stylesheet" href="assets/${name}.css">`)
+    .replace('<!-- @guide -->', () => guide)
+    .replace('<!-- @copilot -->', () => name === 'studio' ? read('studio/copilot.html') : '')
+    .replace('<script><!-- @script --></script>', `<script src="assets/${name}.js"></script>`);
+  emit(file, html);
+  if (name === 'studio') emit('index.html', html);
+  emit('assets/' + name + '.css', css);
+  emit('assets/' + name + '.js', js);
+}
+console.log('Web build ' + (process.argv.includes('--check') ? 'checked' : 'generated'));

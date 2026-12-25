@@ -56,7 +56,11 @@ Install [Node.js](https://nodejs.org/) and run the following from the project ro
 node scripts/build.cjs
 ```
 
-No `npm install` is needed. The build produces all three standalone HTML pages.
+No `npm install` is needed. The build produces standalone HTML in `dist/` and a hosted build in `web/`, with separate CSS and JavaScript assets.
+
+### Host on GitHub Pages
+
+Select **Settings → Pages → Source → GitHub Actions**. The included Pages workflow builds and deploys `web/` on pushes to `main`. For local preview, run `python -m http.server 8000 --directory web` and open `http://localhost:8000`.
 
 ## ASCII Copilot
 
@@ -122,6 +126,7 @@ flowchart LR
 | `src/faq/` | Standalone FAQ |
 | `src/wallpaper/` | Standalone galaxy |
 | `dist/` | Generated standalone HTML pages |
+| `web/` | Hosted HTML, CSS and JavaScript build |
 | `docs/` | Documentation and visual assets |
 | `tests/` | Regression tests and baseline fixture |
 | `scripts/build.cjs` | Dependency-free build script |
