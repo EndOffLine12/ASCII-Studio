@@ -60,7 +60,7 @@ No `npm install` is needed. The build produces standalone HTML in `dist/` and a 
 
 ### Host on GitHub Pages
 
-Select **Settings → Pages → Source → GitHub Actions**. The included Pages workflow builds and deploys `web/` on pushes to `main`. For local preview, run `python -m http.server 8000 --directory web` and open `http://localhost:8000`.
+Select **Settings → Pages → Source → GitHub Actions**. The included Pages workflow builds and deploys `web/` on pushes to `main`. To let the workflow enable Pages on first deployment, add a repository secret named `PAGES_DEPLOY_TOKEN` with a personal access token that has repository or Pages write permission; otherwise, enable Pages in Settings first. For local preview, run `python -m http.server 8000 --directory web` and open `http://localhost:8000`.
 
 ## ASCII Copilot
 
