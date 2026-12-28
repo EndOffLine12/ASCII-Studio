@@ -62,6 +62,15 @@
    // Palette/gradient shortcuts must update derived state.
    const swatch=api.propose({scheme:'ice'});check(swatch.after.mode==='gradient'&&swatch.after.color0==='#1534af','gradient preset');
    api.discard(swatch.id);
+   const words=api.propose({contextWords:'Mgła\r\nlas'});
+   const current=api.apply(words.id);
+   check(current.after.contextWords==='Mgła\nlas','context normalizes pasted line endings');
+   check($('chars').disabled&&$('edges').disabled,'context only uses supplied words');
+   api.apply(api.propose(current.before).id);
+   check(!$('chars').disabled&&!$('edges').disabled,'clearing context restores other controls');
+   let tooLong=false;
+   try{api.propose({contextWords:'x'.repeat($('contextWords').maxLength+1)})}catch{tooLong=true}
+   check(tooLong,'context length validation');
    result.bridge={fields:Object.keys(api.schema().fields).length,changes:tx.changes.length,restore:true,rejected:11};
  }else result.bridge=null;
  // Real recording with a silent WAV fixture (no copyrighted material).
@@ -169,6 +178,23 @@
    load(file);await until(()=>sourceFile===file,'synthetic video import');play(false);
    $('reset').click();play(false);set('size',1280);set('cols',45);set('bloom',0);set('chars','@');
    set('fps',60);set('startAt',1.25);set('endAt',2.25);trim();drawSpeed();
+   if($('animationIn')){
+     const api=window.ASCIIStudioSettings;
+     api.apply(api.propose({animationIn:'bloom',animationOut:'scatter',fadeIn:.18,fadeOut:.18}).id);
+     const context=document.createElement('canvas').getContext('2d');
+     pixels.fillStyle='#22ff22';pixels.fillRect(0,0,canvas.width,canvas.height);
+     function inkAt(at){
+       renderFrame(canvas,1.25,context,at);
+       const {width,height}=context.canvas;
+       const {data}=context.getImageData(0,0,width,height);
+       let ink=0;
+       for(let n=1;n<data.length;n+=4)if(data[n]>100)ink++;
+       return ink;
+     }
+     const full=inkAt(.5), growing=inkAt(.09), scattering=inkAt(.91);
+     check(inkAt(0)<growing&&growing<full,'intro grows from the center');
+     check(inkAt(1)===0&&scattering>0&&scattering<full,'outro scatters and clears the glyphs');
+   }
    jump(.25);await until(()=>!source.seeking,'seek outside selection');
    const before=source.currentTime;
    let output;save=(blob,ext)=>output={blob,ext};
@@ -185,15 +211,20 @@
    try{
      const track=await input.getPrimaryVideoTrack();
      const sink=new StudioMedia.CanvasSink(track);
-     async function dominant(at){
+     async function channelSums(at){
        const {canvas}=await sink.getCanvas(at);
        const {data}=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
        const sums=[0,0,0];
        for(let n=0;n<data.length;n+=4)for(let k=0;k<3;k++)sums[k]+=data[n+k];
-       return sums.indexOf(Math.max(...sums));
+       return sums;
      }
-     check(await dominant(0)===1,'first output frame should be green, from inside the trim');
-     check(await dominant(.95)===2,'last part of the output should be blue');
+     const green=await channelSums(.25),blue=await channelSums(.8);
+     check(green[1]>Math.max(green[0],green[2]),'output should start within the green trim');
+     check(blue[2]>Math.max(blue[0],blue[1]),'last part of the output should be blue');
+     if($('animationIn')){
+       check((await channelSums(0))[1]<green[1]*.6,'video includes bloom intro');
+       check((await channelSums(.98))[2]<blue[2]*.8,'video includes scatter outro');
+     }
      check(await input.computeDuration()===1,'precise one-second cut');
      check((await track.computePacketStats()).packetCount===60,'all 60 frames from imported video');
    }finally{input.dispose()}

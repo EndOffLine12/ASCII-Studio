@@ -46,6 +46,17 @@ if(!isMainThread){
    state.render();const baseline=hash(ctx.getImageData(0,0,view.width,view.height).data);
    const m=await request('worker');assert.equal(m.epoch,7);assert.equal(m.revision,3);assert.equal(m.engine,'worker');assert.equal(hash(m.rgba),baseline,name+' RGBA');assert.equal(m.lines.join('\n'),state.lines.join('\n'));console.log('PASS worker',name,'RGBA and TXT');
   }
+  $('contextWords').value='Żółw światło';
+  state.render();
+  const wordFrame=await request('worker');
+  const words=wordFrame.lines.join(' ').trim().split(/\s+/u);
+  assert.ok(words.length>2);
+  assert.ok(words.every(word=>['Żółw','światło'].includes(word)));
+  assert.equal(wordFrame.lines.join('\n'),state.lines.join('\n'),'context TXT parity');
+  assert.equal(hash(wordFrame.rgba),hash(ctx.getImageData(0,0,view.width,view.height).data),'context RGBA parity');
+  $('contextWords').value='';
+  state.render();
+  console.log('PASS Unicode words in worker TXT and Canvas2D pixels');
   for(const engine of ['gpu']){
    const m=await request(engine);assert.equal(m.engine,'worker');assert.equal(m.lines.join('\n'),state.lines.join('\n'));console.log('PASS fallback',engine);
   }

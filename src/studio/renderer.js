@@ -2,6 +2,41 @@ const clamp=n=>Math.max(0,Math.min(255,n));
 // Reuse working storage; keep the exact grid and Canvas2D output.
 let renderLum=new Uint8ClampedArray(0), renderSharp=new Uint8ClampedArray(0);
 const renderHex=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'));
+// Keep word positions stable across video frames. Brightness only controls visibility and ink.
+const wordSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+let cachedWordLayout;
+function wordLayout(text,cols,rows){
+  if(!text)return null;
+  if(cachedWordLayout?.text===text&&cachedWordLayout.cols===cols&&cachedWordLayout.rows.length===rows)return cachedWordLayout;
+  const words=text.split(/\s+/u).map(word=>wordSegmenter?
+    Array.from(wordSegmenter.segment(word),part=>part.segment):Array.from(word));
+  const grid=[];
+  let wordIndex=0, wordOffset=0;
+  for(let y=0;y<rows;y++){
+    const placements=[];
+    let x=0;
+    while(x<cols){
+      const word=words[wordIndex], length=Math.min(cols,word.length-wordOffset);
+      if(x+length>cols)break;
+      placements.push({x,glyphs:word.slice(wordOffset,wordOffset+length)});
+      x+=length+1;
+      wordOffset+=length;
+      if(wordOffset===word.length){wordOffset=0;wordIndex=(wordIndex+1)%words.length}
+    }
+    grid.push(placements);
+  }
+  cachedWordLayout={text,cols,rows:grid,glyphs:[...new Set(words.flat())]};
+  return cachedWordLayout;
+}
+function visibleWordRow(placements,lum,cols,y){
+  const cells=new Array(cols).fill(' ');
+  for(const {x,glyphs} of placements){
+    let light=0;
+    for(let i=0;i<glyphs.length;i++)light+=lum[y*cols+x+i];
+    if(light>=24*glyphs.length)for(let i=0;i<glyphs.length;i++)cells[x+i]=glyphs[i];
+  }
+  return cells;
+}
 function resizeLayer(ctx,w,h){
   if(ctx.canvas.width!==w)ctx.canvas.width=w;
   if(ctx.canvas.height!==h)ctx.canvas.height=h;
@@ -69,9 +104,10 @@ function renderFrame(frame,frameTime,ctx,outT,preview=false){
   if(sharp){if(renderSharp.length!==lum.length)renderSharp=new Uint8ClampedArray(lum.length);renderSharp.set(lum);const copy=renderSharp;for(let i=cols;i<lum.length-cols;i++)if(i%cols&&i%cols!==cols-1)lum[i]+=sharp*(4*copy[i]-copy[i-1]-copy[i+1]-copy[i-cols]-copy[i+cols])}
   const perfLum=timings?performance.now():0;
   const angle=val('degrees')*Math.PI/180,cx=Math.cos(angle),cy=Math.sin(angle),mid=val('middle')/100,map=$('mapping').value,mix=val('strength')/100,flow=val('flow')/100;
-  const ramp=Array.from($('chars').value||' .:-=+*#@');
+  const words=wordLayout(String($('contextWords').value||'').trim(),cols,rows);
+  const ramp=words?.glyphs||Array.from($('chars').value||' .:-=+*#@');
   const mode=$('mode').selectedIndex, glitch=val('glitch')/100;
-  const edges=$('edges').checked, tint=[null,[1,1,1],[.43,1,.54],[1,.65,.25],rgbValues().map(a=>a/255)][mode];
+  const edges=!words&&$('edges').checked, tint=[null,[1,1,1],[.43,1,.54],[1,.65,.25],rgbValues().map(a=>a/255)][mode];
   ctx.fillStyle=$('paper').value; ctx.fillRect(0,0,W,H);
   ctx.font='bold '+dy+'px '+family();
   ctx.textAlign='center'; ctx.textBaseline='middle'; if(preview)lines=[];
@@ -81,10 +117,11 @@ function renderFrame(frame,frameTime,ctx,outT,preview=false){
   let lastInk=null;
   for(let y=0;y<rows;y++){
     let line='';
+    const wordCells=words?visibleWordRow(words.rows[y],lum,cols,y):null;
     const offset=wave*Math.sin(y*.28+frameTime*3)+(Math.sin(93*y+glitchPhase)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*frameTime)):0);
     for(let x=0;x<cols;x++){
       const i=y*cols+x, k=i*4, l=lum[i];
-      let c=ramp[Math.round(l/255*(ramp.length-1))];
+      let c=wordCells?wordCells[x]:ramp[Math.round(l/255*(ramp.length-1))];
       if(edges&&x>0&&x<cols-1&&y>0&&y<rows-1){
         const gx=lum[i+1]-lum[i-1], gy=(lum[i+cols]-lum[i-cols])/1.85;
         if(gx*gx+gy*gy>7200&&l>45)c=Math.abs(gx)>2*Math.abs(gy)?'|':Math.abs(gy)>2*Math.abs(gx)?'-':gx*gy>0?'/':'\\';
