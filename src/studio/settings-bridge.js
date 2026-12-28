@@ -17,7 +17,7 @@ const studioSettings = (() => {
   for (const id of numberFields) catalog[id] = { type:'number' };
   for (const id of ['edges','invert','mirror','loopClip']) catalog[id] = { type:'boolean' };
   for (const id of ['ink','paper','color0','color1','color2']) catalog[id] = { type:'color' };
-  for (const id of ['mapping','scheme','ramp','font','codec']) catalog[id] = { type:'select' };
+  for (const id of ['mapping','scheme','ramp','font','codec','animationIn','animationOut']) catalog[id] = { type:'select' };
   for (const id of ['size','fps']) catalog[id] = { type:'numeric-select' };
   catalog.mode = { type:'mode' };
   catalog.chars = { type:'characters' };

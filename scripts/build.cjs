@@ -12,8 +12,8 @@ const iconLink = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml
 function workerSource(){
   let renderer=read('studio/renderer.js');
   const inject=(from,to)=>{if(!renderer.includes(from))throw Error('Worker renderer contract changed: '+from);renderer=renderer.replace(from,to)};
-  inject('  let lastInk=null;', '  let lastInk=null;\n  const useGPU=startGlyphGPU(W,H,dx,dy,ctx.font,ramp,split,cols*rows);');
-  inject("      const ink='#'+renderHex", "      if(useGPU){glyphGPU.glyph(c,(x+.5+offset)*dx,(y+.5)*dy,r,g,b);continue}\n      const ink='#'+renderHex");
+  inject('  let lastInk=null;', '  let lastInk=null;\n  const useGPU=growth===1&&!scatter&&startGlyphGPU(W,H,dx,dy,ctx.font,ramp,split,cols*rows);');
+  inject("      const ink='#'+renderHex", "      if(useGPU){glyphGPU.glyph(c,glyphColumn*dx,glyphRow*dy,r,g,b);continue}\n      const ink='#'+renderHex");
   inject('  const perfGlyph=', "  if(useGPU){glyphGPU.finish(ctx);activeEngine='webgl2'}\n  const perfGlyph=");
   const source=read('studio/preview-worker.js').replace('/* @gpu */',()=>read('studio/glyph-gpu.js')).replace('/* @renderer */',()=>renderer);
   vm.compileFunction(source,[],{filename:'preview.worker.js'});return source;

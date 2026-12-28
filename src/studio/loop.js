@@ -6,7 +6,8 @@ function tick(now){
     else if(playing&&!scrubbing)t+=Math.min(.15,(now-last)/1000)*rate;
     if(playing&&!scrubbing&&t>=b){t=b;finishClip();if(video()&&!playing&&source.currentTime>b)source.currentTime=b}
     syncSound();
-    if(playing&&!video()&&source!==demo.canvas)timeline();if(dirty||playing&&(video()||source===demo.canvas||val('glitch')||val('wave')||val('grain')||val('flow')||val('fadeIn')||val('fadeOut')))renderPreview();
+    if(playing&&!video()&&source!==demo.canvas)timeline();
+    if(dirty||playing&&(video()||source===demo.canvas||val('glitch')||val('wave')||val('grain')||val('flow')||val('fadeIn')||val('fadeOut')||$('animationIn').value==='bloom'||$('animationOut').value==='scatter'))renderPreview();
     dirty=false;last=now;
   }
   requestAnimationFrame(tick);

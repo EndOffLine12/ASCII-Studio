@@ -9,6 +9,7 @@ function jump(s){t=s;if(video())source.currentTime=s;timeline();update()}
 function resetCut(){
  cut=false;points=[];activePoint=0;$('startAt').value=0;$('endAt').value=+(duration()||30).toFixed(3);
  $('ramp').value='flat';$('v0').value=1;$('v1').value=.5;$('v2').value=1;
+ $('animationIn').value=$('animationOut').value='fade';
  $('fadeIn').value=$('fadeOut').value=0;$('loopClip').checked=false;drawSpeed();
 }
 let rates=[1,1,1],shape='flat',timing=[0];

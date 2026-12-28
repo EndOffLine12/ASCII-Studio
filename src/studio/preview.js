@@ -45,7 +45,7 @@ function ensurePreviewWorker(){
   return true;
  }catch(err){previewFallback(err);return false}
 }
-const previewFields='size cols mirror zoom panX panY turn soft expo temp dark lights black white poster sharp split invert gamma sat wave grain contrast gain degrees middle mapping strength flow chars contextWords mode glitch edges paper bloom crt vig fadeIn fadeOut font ink'.split(' ');
+const previewFields='size cols mirror zoom panX panY turn soft expo temp dark lights black white poster sharp split invert gamma sat wave grain contrast gain degrees middle mapping strength flow chars contextWords mode glitch edges paper bloom crt vig animationIn animationOut fadeIn fadeOut font ink'.split(' ');
 function previewSnapshot(){
  const fields={};for(const id of previewFields){const el=$(id);fields[id]={value:el.value,defaultValue:el.defaultValue,checked:el.checked,selectedIndex:el.selectedIndex,min:el.min,max:el.max}}
  const b=bounds();return {fields,t,comparing,colors:colors.map(x=>x.slice()),ink:rgbValues(),family:family(),outT:elapsed((t-b[0])/(b[1]-b[0])),duration:duration(),clipTime:timing[200],nameTag:english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag,english,epoch:previewEpoch,revision:sourceRevision,engine:previewMode()};

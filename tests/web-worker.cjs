@@ -57,6 +57,14 @@ if(!isMainThread){
   $('contextWords').value='';
   state.render();
   console.log('PASS Unicode words in worker TXT and Canvas2D pixels');
+  $('animationIn').value='bloom';$('animationOut').value='scatter';
+  for(const time of [.5,15,29.5,30]){
+   state.t=time;state.render();
+   const frame=await request('worker');
+   assert.equal(hash(frame.rgba),hash(ctx.getImageData(0,0,view.width,view.height).data),'clip animation parity at '+time+' s');
+  }
+  $('animationIn').value=$('animationOut').value='fade';state.t=2.25;state.render();
+  console.log('PASS intro and outro Canvas 2D and worker parity');
   for(const engine of ['gpu']){
    const m=await request(engine);assert.equal(m.engine,'worker');assert.equal(m.lines.join('\n'),state.lines.join('\n'));console.log('PASS fallback',engine);
   }
