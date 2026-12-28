@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a Context field that uses the supplied words to render ASCII images and exports.
+
 - Replaced live preview recording with frame-by-frame MP4 and WebM downloads for the selected trim, including speed changes and optional audio.
 - Rounded all four corners of the video download button and format selector.
 

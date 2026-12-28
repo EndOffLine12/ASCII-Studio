@@ -34,7 +34,7 @@ Części JavaScript są łączone w jeden klasyczny skrypt. Jest to celowe, poni
 
 | Metoda | Cel |
 | --- | --- |
-| schema() | Lista dozwolonych 61 parametrów, ich typów, zakresów i dostępnych opcji |
+| schema() | Lista dozwolonych 62 parametrów, ich typów, zakresów i dostępnych opcji |
 | snapshot() | Aktualne ustawienia oraz ograniczony kontekst źródła, czasu i audio |
 | propose(patch) | Walidacja kandydata i wyliczenie różnicy przed/po bez zmiany edytora |
 | apply(id) | Zastosowanie zaakceptowanej propozycji, zwrócenie transakcji przed/po |
@@ -92,3 +92,7 @@ Silnik podglądu: Auto / Worker (domyślny), WebGL 2 (Beta), Canvas 2D. Worker n
 ## Pobieranie filmu
 
 Wybierz zakres Od i Do w zakładce Montaż. Kliknij **Pobierz film**, wybierz format, np. **MP4 · H.264** albo **WebM · VP9**, i kliknij **Pobierz**. Studio renderuje fragment klatka po klatce z wybranym FPS, speed rampą i opcjonalną ścieżką audio. Czas pracy zależy od sprzętu i ustawień. To przeglądarka decyduje o dostępności kodeków WebCodecs.
+
+## ASCII ze słów
+
+Wpisz słowa lub frazę w polu **Kontekst** obok pola **Znaki**. Studio powtarza słowa w podanej kolejności, nadaje literom kolory z obrazu i pozostawia ciemne obszary puste. Układ jest wspólny dla podglądu i eksportu. Wyczyść Kontekst, aby wrócić do zestawu znaków.

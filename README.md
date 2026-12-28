@@ -77,6 +77,10 @@ The optimized CPU renderer reuses buffers and avoids repeated canvas resizes and
 
 For local diagnostics, call `ASCIIStudioPreview.snapshot()` in the browser console. Use `ASCIIStudioPerformance.start()` and `ASCIIStudioPerformance.stop()` for opt-in CPU render timings. Nothing is transmitted.
 
+## Build an image from words
+
+Enter a phrase in **Context**, next to **Characters**. Studio repeats those words in order across the image, colors the letters from the source and leaves dark regions blank. The same layout is used for preview, TXT, PNG and video export. Clear Context to return to the character ramp.
+
 ## Download a video clip
 
 Set the In and Out points in **Advanced settings → Edit**. Choose **Download video**, select **MP4 · H.264** or **WebM · VP9**, then press **Download**. Studio renders the selected interval frame by frame at the chosen FPS, including speed ramps and any separately added audio. The live preview and display refresh rate are independent of this export. The source may have fewer frames than the export FPS, so consecutive output frames can show the same source frame.
@@ -94,7 +98,7 @@ The current assistant searches the local FAQ, displays editor state and provides
 
 ### Settings bridge
 
-The version 1 `window.ASCIIStudioSettings` interface exposes 61 permitted settings.
+The version 1 `window.ASCIIStudioSettings` interface exposes 62 permitted settings.
 
 | Method | Purpose |
 | --- | --- |

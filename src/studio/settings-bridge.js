@@ -21,6 +21,7 @@ const studioSettings = (() => {
   for (const id of ['size','fps']) catalog[id] = { type:'numeric-select' };
   catalog.mode = { type:'mode' };
   catalog.chars = { type:'characters' };
+  catalog.contextWords = { type:'text' };
   catalog.trimEnabled = { type:'boolean', virtual:true };
   catalog.speedPoints = { type:'points', virtual:true };
   const keys = Object.keys(catalog);
@@ -51,7 +52,7 @@ const studioSettings = (() => {
         spec.values = field.type==='numeric-select'?opts.map(Number):opts;
         if (id==='font') spec.labels = Array.from($(id).options, o=>({value:o.value,label:o.text}));
       } else if (field.type==='mode') spec.values = [...modeNames];
-      else if (field.type==='characters') spec.maxLength=64;
+      else if (field.type==='characters'||field.type==='text') spec.maxLength=$(id).maxLength;
       else if (field.type==='points') spec = {...spec,minCount:2,maxCount:128,x:[0,1],y:[.25,4],ordered:true,fixedEndpoints:true,emptyForNonManual:true};
       fields[id]=spec;
     }
@@ -89,6 +90,12 @@ const studioSettings = (() => {
       case 'color': ensure(typeof value==='string'&&/^#[a-fA-F0-9]{6}$/.test(value),id+' must be #RRGGBB.');return value.toLowerCase();
       case 'select': case 'numeric-select': case 'mode': ensure(spec.values.includes(value),id+' is not an available option.');break;
       case 'characters': ensure(typeof value==='string'&&value.length<=64,id+' must contain at most 64 characters.');break;
+      case 'text': {
+        ensure(typeof value==='string',id+' must be text.');
+        const normalized=value.replace(/\r\n?/g,'\n');
+        ensure(normalized.length<=spec.maxLength,id+' is too long.');
+        return normalized;
+      }
       case 'points':
         ensure(Array.isArray(value)&&value.length<=128&&(value.length===0||value.length>=2),'Invalid speed point count.');
         for(let i=0;i<value.length;i++){

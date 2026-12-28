@@ -18,6 +18,8 @@ const video=()=>source instanceof HTMLVideoElement;
 function update(){
   for(const [id] of controls) $(id+'Out').value=val(id);
   $('sample').style.fontFamily=family();
+  const usingWords=!!$('contextWords').value.trim();
+  $('chars').disabled=$('edges').disabled=usingWords;
   for(const [id] of controls){const el=$(id);el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min)+'%')}
   if(typeof invalidatePreview==='function')invalidatePreview();
   dirty=true;
@@ -25,7 +27,7 @@ function update(){
 $('reset').onclick=()=>{
   for(const [id,,,,start] of controls) $(id).value=start;
   $('mode').selectedIndex=$('font').selectedIndex=0;
-  $('neutral').click();$('paper').value='#040509';$('invert').checked=$('mirror').checked=false;setInk('#75edff',false);$('edges').checked=true; $('chars').value=$('chars').defaultValue; update();
+  $('neutral').click();$('paper').value='#040509';$('invert').checked=$('mirror').checked=false;setInk('#75edff',false);$('edges').checked=true; $('chars').value=$('chars').defaultValue; $('contextWords').value=''; update();
 };
 document.querySelector('aside').oninput=update;
 $('choose').onclick=()=>$('custom').click();$('custom').onchange=async e=>{

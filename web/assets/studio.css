@@ -82,13 +82,13 @@ strong .logo{font:700 29px/1.2 Consolas,monospace;letter-spacing:-3px;padding-ri
 @media(max-width:345px){.record{width:100%}#codec{flex:1}}
 /* Glass controls */
 :root{--code:"Cascadia Code","Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
-body,button,select,input,input::file-selector-button,footer,footer button,#demo,#reset,#info,#hint,small,output{font-family:var(--code)}
+body,button,select,input,textarea,input::file-selector-button,footer,footer button,#demo,#reset,#info,#hint,small,output{font-family:var(--code)}
 body{font-size:13px;font-variant-numeric:tabular-nums}
 strong{font-size:21px;letter-spacing:-1px}
 h2{font-size:17px;letter-spacing:-.6px}
 header{background:linear-gradient(110deg,#5b68ac24,#311c613d 30%,#15143355 65%,#298caa2e),#080c20a8;backdrop-filter:blur(19px) saturate(155%);box-shadow:inset 0 -1px #e6ecff13}
 section,aside{background:linear-gradient(130deg,#7ccfff0c,transparent 35%,#9a74ff11),#0b1026d9;box-shadow:inset 0 1px #f7fbff1c,0 16px 46px #01021759}
-button,#reset,select,#codec,input[type=text],input::file-selector-button{
+button,#reset,select,#codec,input[type=text],#contextWords,input::file-selector-button{
  --glass:linear-gradient(115deg,#809afe21,#adb0ff10 48%,#9e7bfa28);
  --tint:#151b38aa;
  --rim:#cddfff48;
@@ -254,6 +254,11 @@ body.viewport-fullscreen{position:fixed;top:var(--fullscreen-scroll,0px);left:0;
 #videoExport progress{margin-top:16px;accent-color:#75edff}
 #videoExportStatus{margin:12px 0;min-height:1.2em}
 #videoExport .tools{justify-content:flex-end}
+
+.word-context label{margin-bottom:6px}
+#contextWords{display:block;width:100%;min-height:70px;resize:vertical;padding:8px 10px;color:inherit;font-size:13px;line-height:1.45}
+#contextWordsHint{margin-top:5px;color:#a6afcf;font-size:11px;line-height:1.4}
+@media(max-width:650px){#contextWords{font-size:16px}}
 /* Stage 2: original organic liquid-glass launcher and adaptive assistant shell. */
 #copilotShell{
  --cp-blue:#80e7ff;--cp-violet:#ae9bff;--cp-text:#eaf3ff;
