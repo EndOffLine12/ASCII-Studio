@@ -88,3 +88,7 @@ W zaawansowanych ustawieniach montażu wybierz 6, 12 (domyślnie), 24, 40, 80 Mb
 ### Optymalizacja podglądu
 
 Silnik podglądu: Auto / Worker (domyślny), WebGL 2 (Beta), Canvas 2D. Worker nie kolejkowuje wielu klatek i odrzuca nieaktualne wyniki. Czcionki importowane lub zarejestrowane przez dokument oraz eksport korzystają z referencyjnego Canvas 2D. WebGL 2 jest opcjonalny; przy braku wsparcia nastąpi powrót do bezpiecznego silnika. Nie obniżamy automatycznie rozdzielczości ani liczby kolumn. Faktyczne FPS zależą od sprzętu i efektów.
+
+## Pobieranie filmu
+
+Wybierz zakres Od i Do w zakładce Montaż. Kliknij **Pobierz film**, wybierz format, np. **MP4 · H.264** albo **WebM · VP9**, i kliknij **Pobierz**. Studio renderuje fragment klatka po klatce z wybranym FPS, speed rampą i opcjonalną ścieżką audio. Czas pracy zależy od sprzętu i ustawień. To przeglądarka decyduje o dostępności kodeków WebCodecs.

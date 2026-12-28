@@ -1,5 +1,5 @@
 /* Test the exact bundled worker script using node worker_threads and native Canvas2D.
- * A browser is still needed for actual OffscreenCanvas, WebGL2 and MediaRecorder. */
+ * A browser is still needed for actual OffscreenCanvas, WebGL2 and WebCodecs. */
 const {Worker,isMainThread,parentPort}=require('node:worker_threads');
 const {createCanvas,ImageData}=require('@napi-rs/canvas');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
@@ -13,7 +13,7 @@ function newCanvas(w,h){
  canvas.convertToBlob=async()=>new Blob([canvas.toBuffer('image/png')],{type:'image/png'});
  return canvas;
 }
-const workerCode=JSON.parse(fs.readFileSync(path.join(root,'dist/ASCII-Studio-Cosmos.html'),'utf8').match(/const PREVIEW_WORKER_SOURCE=(.*);\n/)[1]);
+const workerCode=JSON.parse(fs.readFileSync(path.join(root,'dist/ASCII-Studio-Cosmos.html'),'utf8').match(/const PREVIEW_WORKER_SOURCE=(.*);\r?\n/)[1]);
 if(!isMainThread){
  const self={postMessage(m){if(m.bitmap){const c=m.bitmap;m.rgba=Buffer.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data);delete m.bitmap}parentPort.postMessage(m)}};
  const context={self,OffscreenCanvas:newCanvas,Blob,performance};vm.createContext(context);vm.runInContext(workerCode,context);

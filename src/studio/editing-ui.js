@@ -1,5 +1,5 @@
 const panes=[...document.querySelectorAll('.pane')],P=$('pro');
-let comparing=false,cut=false,finishing=false,preparing=false;
+let comparing=false,cut=false;
 const tr=(a,b)=>english?b:a;
 $('expand').onclick=()=>{const d=$('drawer');d.hidden=!d.hidden;$('expand').setAttribute('aria-expanded',!d.hidden);if(!d.hidden)P.scrollIntoView({block:'nearest'})};
 $('expand').setAttribute('aria-controls','drawer');$('expand').setAttribute('aria-expanded','false');

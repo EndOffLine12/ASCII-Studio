@@ -1,7 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const root = path.resolve(__dirname, '..'), read = p => fs.readFileSync(path.join(root, 'src', p), 'utf8');
+const root = path.resolve(__dirname, '..');
+const readText = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+const read = file => readText(path.join(root, 'src', file));
 const order = JSON.parse(read('studio/order.json'));
 const guide = read('shared/guide.html'), galaxy = read('shared/galaxy-art.js');
 const favicon = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"g\" x2=\"1\" y2=\"1\"><stop stop-color=\"#45DFC3\"/><stop offset=\"1\" stop-color=\"#9675FF\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"13\" fill=\"#101317\"/><path d=\"M22 17H13V47H22M42 17H51V47H42M37 16L27 48\" fill=\"none\" stroke=\"url(#g)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
@@ -19,7 +21,8 @@ function workerSource(){
 function studioScript(){
   const joined=order.map(f=>read('studio/'+f)).join('');
   if(!joined.includes("/* @preview-worker */''"))throw Error('Missing worker insertion point');
-  return joined.replace("/* @preview-worker */''",()=>JSON.stringify(workerSource()).replace(/</g,'\\u003c'));
+  const media=read('vendor/mediabunny.js').replace(/<\/script/gi,'<\\/script');
+  return joined.replace("'use strict';",()=>"'use strict';\n"+media).replace("/* @preview-worker */''",()=>JSON.stringify(workerSource()).replace(/</g,'\\u003c'));
 }
 function bundle(name) {
   let js = name === 'studio' ? studioScript() :
@@ -37,7 +40,7 @@ if (!process.argv.includes('--check')) fs.mkdirSync(dist, { recursive: true });
 for (const [file, name] of Object.entries(outputs)) {
   const built = bundle(name), location = path.join(dist, file);
   if (process.argv.includes('--check')) {
-    if (!fs.existsSync(location) || fs.readFileSync(location,'utf8') !== built) {
+    if (!fs.existsSync(location) || readText(location) !== built) {
       console.error(file + ' differs from source'); process.exitCode = 1;
     } else console.log(file + ' up to date');
   } else {
@@ -50,7 +53,7 @@ const web = path.join(root, 'web');
 function emit(relative, content) {
   const target = path.join(web, relative);
   if (process.argv.includes('--check')) {
-    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) {
+    if (!fs.existsSync(target) || readText(target) !== content) {
       console.error('web/' + relative + ' differs from source'); process.exitCode = 1;
     }
   } else {

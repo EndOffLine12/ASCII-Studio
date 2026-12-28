@@ -35,7 +35,7 @@ const studioSettings = (() => {
     if (!condition) throw new Error(message);
   }
   function assertIdle() {
-    ensure(!recorder&&!preparing, 'Editor is recording or preparing an export.');
+    ensure(!exportJob, 'Editor is exporting a video.');
     ensure(!scrubbing&&dragID===null, 'Finish moving the timeline or speed point first.');
   }
   function schema() {
@@ -77,7 +77,7 @@ const studioSettings = (() => {
       duration:duration(), width:source.videoWidth||source.naturalWidth||source.width||0,
       height:source.videoHeight||source.naturalHeight||source.height||0,
       position:pos(), audioLoaded:audioReady, audioDuration:audioReady&&Number.isFinite(soundtrack.duration)?soundtrack.duration:0,
-      recording:!!recorder||preparing, language:english?'en':'pl'
+      recording:!!exportJob, language:english?'en':'pl'
     };
   }
   function snapshot() {return {version:VERSION, context:context(),settings:settings()};}

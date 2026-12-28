@@ -17,7 +17,7 @@ function previewFallback(reason){
 // Built-in system font names resolve in worker canvas; document-registered FontFace IDs do not.
 const workerFonts=new Set(['Consolas','Courier New','Lucida Console','monospace']);
 function previewAllowed(){
- return !previewBroken&&previewMode()!=='canvas'&&workerFonts.has($('font').value)&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'&&typeof createImageBitmap==='function'&&!recorder&&!preparing;
+ return !previewBroken&&previewMode()!=='canvas'&&workerFonts.has($('font').value)&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'&&typeof createImageBitmap==='function'&&!exportJob;
 }
 function ensurePreviewWorker(){
  if(previewWorker)return true;
@@ -32,7 +32,7 @@ function ensurePreviewWorker(){
    if(m.ticket!==previewTicket){m.bitmap?.close();return}
    clearTimeout(previewTimeout);previewBusy=false;
    if(m.error){previewFallback(m.error);return}
-   if(m.epoch!==previewEpoch||m.revision!==sourceRevision||recorder||preparing||!previewAllowed()){m.bitmap?.close();previewStats.discarded++;dirty=true;return}
+   if(m.epoch!==previewEpoch||m.revision!==sourceRevision||exportJob||!previewAllowed()){m.bitmap?.close();previewStats.discarded++;dirty=true;return}
    try{
     if(view.width!==m.width)view.width=m.width;if(view.height!==m.height)view.height=m.height;
     ctx.drawImage(m.bitmap,0,0);lines=m.lines;
@@ -51,7 +51,7 @@ function previewSnapshot(){
  const b=bounds();return {fields,t,comparing,colors:colors.map(x=>x.slice()),ink:rgbValues(),family:family(),outT:elapsed((t-b[0])/(b[1]-b[0])),duration:duration(),clipTime:timing[200],nameTag:english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag,english,epoch:previewEpoch,revision:sourceRevision,engine:previewMode()};
 }
 function renderPreview(){
- if(!previewAllowed()||perfFrames||!ensurePreviewWorker()){showEngine('canvas',previewBroken?previewStats.reason:recorder||preparing?'Recording / export':!workerFonts.has($('font').value)?'Document font':perfFrames?'CPU profiling':'');render();return}
+ if(!previewAllowed()||perfFrames||!ensurePreviewWorker()){showEngine('canvas',previewBroken?previewStats.reason:exportJob?'Video export':!workerFonts.has($('font').value)?'Document font':perfFrames?'CPU profiling':'');render();return}
  $('strip').lastElementChild.style.left=100*Math.min(1,t/(duration()||30))+'%';
  timeline();
  if(previewBusy){return}
@@ -61,7 +61,7 @@ function renderPreview(){
  // Capture one frame only; subsequent input is coalesced by the tick loop.
  try{if(source===demo.canvas)orbit?planet():knot();
   createImageBitmap(source).then(bitmap=>{
-   if(ticket!==previewTicket||!previewWorker||snapshot.epoch!==previewEpoch||snapshot.revision!==sourceRevision||recorder||preparing){
+   if(ticket!==previewTicket||!previewWorker||snapshot.epoch!==previewEpoch||snapshot.revision!==sourceRevision||exportJob){
     bitmap.close();if(ticket===previewTicket){clearTimeout(previewTimeout);previewBusy=false;dirty=true}return;
    }
    try{previewWorker.postMessage({type:'render',ticket,snapshot,bitmap,sent},[bitmap])}catch(e){bitmap.close();previewFallback(e)}

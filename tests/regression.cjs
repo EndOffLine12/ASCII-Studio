@@ -46,10 +46,11 @@ async function retry(file){
  for(const key of ['defaultFrame','rgbFrame','gradientFrame','files','textHash','speed','fps','english','galaxyHash','imageFrame','imageTimeline','videoSeek']){
    assert.deepEqual(candidate[key],baseline[key],key+' changed from baseline');
  }
+ assert.ok(candidate.trimmedVideo?.cancelAndRetry,'Imported trim/cancel/retry did not pass');
  assert.ok(candidate.copilot?.passed,'Copilot UI tests did not pass');
  assert.ok(candidate.bridge?.restore,'settings bridge did not pass');
- assert.ok(candidate.exports.some(e=>e[0]==='H.264'&&e[2].includes('audio')),'MP4 audio recording missing');
- assert.ok(candidate.exports.some(e=>e[0]==='VP9'&&e[2].includes('audio')),'WebM audio recording missing');
+ assert.ok(candidate.exports.some(e=>e[0]==='H.264'&&e[2].includes('audio')),'MP4 audio export missing');
+ assert.ok(candidate.exports.some(e=>e[0]==='VP9'&&e[2].includes('audio')),'WebM audio export missing');
  for(const e of candidate.exports){if(e[1]!=='unsupported'){assert.equal(e[3],1280);assert.ok(e[5]>0)}}
  console.log('PASS: identical image/text output, UI and speed curve, imports and seeks, export and settings bridge.');
 })().catch(err=>{console.error(err);process.exitCode=1});

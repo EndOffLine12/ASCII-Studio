@@ -13,7 +13,7 @@ for(const [id,title,min,max,start] of controls){
   $('sliders').insertAdjacentHTML('beforeend',`<div><label for="${id}">${title}<output id="${id}Out"></output></label><input id="${id}" type="range" min="${min}" max="${max}" value="${start}"></div>`);
 }
 let source=demo.canvas, nameTag='Saturn', playing=true, t=0, lines=[];
-let recorder=null, pending=0, url='', dirty=true, sourceRevision=0;
+let exportJob=null, pending=0, url='', sourceFile=null, dirty=true, sourceRevision=0;
 const video=()=>source instanceof HTMLVideoElement;
 function update(){
   for(const [id] of controls) $(id+'Out').value=val(id);

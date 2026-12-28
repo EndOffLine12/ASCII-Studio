@@ -1,5 +1,5 @@
 function animateGalaxy(now){
- if(galaxyOn&&!recorder&&now-galaxyLast>=66){
+ if(galaxyOn&&!exportJob&&now-galaxyLast>=66){
    galaxyAngle=(galaxyAngle+Math.min(.12,(now-galaxyLast)/1000)*.042)%10000;
    galaxyLast=now;paintGalaxy();
  }
