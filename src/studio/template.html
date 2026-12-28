@@ -12,7 +12,11 @@
 <button id="open" class="primary">＋ Otwórz plik</button>
 <div class="nav-actions"><button id="faqBtn">FAQ</button><button id="language">EN</button><button id="showSky">Galaktyka</button><button id="galaxy-toggle" aria-pressed="true" aria-label="Animowane tło ASCII">✦ Tło</button><button id="png" class="push">↓ PNG</button>
 <button id="txt">↓ TXT</button>
-<div class="record"><select id="codec" aria-label="Format i kodek nagrania" title="Format pliku i kodek wideo"></select><button id="rec">Nagraj</button></div>
+<div class="record"><button id="rec" aria-haspopup="dialog"><span class="pl">Pobierz film</span><span class="en">Download video</span></button></div>
+<dialog id="videoExport" aria-labelledby="videoExportTitle"><h2 id="videoExportTitle"><span class="pl">Pobierz film</span><span class="en">Download video</span></h2>
+<label><span class="pl">Format i kodek</span><span class="en">Format and codec</span><select id="codec" autofocus></select></label>
+<progress id="videoExportProgress" aria-labelledby="videoExportTitle" hidden></progress><p id="videoExportStatus" role="status"></p>
+<div class="tools"><button id="videoExportCancel" type="button"><span class="pl">Anuluj</span><span class="en">Cancel</span></button><button id="videoExportDownload" type="button"><span class="pl">Pobierz</span><span class="en">Download</span></button></div></dialog>
 </div></header>
 <main><section>
 <div class="row"><b>●</b><span id="info"></span><button class="push" id="demo">Zmień demo</button></div>

@@ -26,10 +26,17 @@ if(typeof window!=='undefined')window.ASCIIStudioPerformance=Object.freeze({
 });
 function render(){
   if(typeof invalidatePreview==='function')invalidatePreview();
-  const perfStart=perfFrames?performance.now():0;
-  if(source===demo.canvas)orbit?planet():knot();
-  const w=source.videoWidth||source.naturalWidth||source.width, h=source.videoHeight||source.naturalHeight||source.height;
-  if(!w||!h||video()&&source.readyState<2)return;
+  if(video()&&source.readyState<2)return;
+  const [start,end]=bounds();
+  return renderFrame(source,t,ctx,elapsed((t-start)/(end-start)),true);
+}
+function renderFrame(frame,frameTime,ctx,outT,preview=false){
+  const view=ctx.canvas;
+  const timings=preview&&perfFrames;
+  const perfStart=timings?performance.now():0;
+  if(frame===demo.canvas)orbit?planet(frameTime):knot(frameTime);
+  const w=frame.videoWidth||frame.naturalWidth||frame.width, h=frame.videoHeight||frame.naturalHeight||frame.height;
+  if(!w||!h)return false;
   const scale=val('size')/Math.max(w,h);
   const W=2*Math.max(1,Math.round(w*scale/2)), H=2*Math.max(1,Math.round(h*scale/2));
   if(view.width!==W||view.height!==H){view.width=W;view.height=H;}
@@ -43,14 +50,14 @@ function render(){
   sample.translate(cols*(.5+fx('panX')/200),rows*(.5+fx('panY')/200));
   sample.scale(cols/w,rows/h);sample.rotate(fx('turn')*Math.PI/180);sample.scale(zoom,zoom);
   if(fx('soft'))sample.filter='blur('+(fx('soft')*.038)+'px)';
-  sample.drawImage(source,-w/2,-h/2,w,h);sample.restore();
+  sample.drawImage(frame,-w/2,-h/2,w,h);sample.restore();
   const pixels=sample.getImageData(0,0,cols,rows).data;
-  const perfSample=perfFrames?performance.now():0;
+  const perfSample=timings?performance.now():0;
   const exposure=2**(fx('expo')/100),warm=fx('temp')*.64,low=fx('dark'),high=fx('lights'),black=fx('black'),width=fx('white')-black,steps=fx('poster'),sharp=fx('sharp')/100,split=fx('split')*.018;
   if(renderLum.length!==cols*rows)renderLum=new Uint8ClampedArray(cols*rows);
   const lum=renderLum;
   const inverse=$('invert').checked,power=100/val('gamma'),sat=val('sat')/100,wave=val('wave')*.095,grain=val('grain')*.85;const contrast=val('contrast')/100, gain=val('gain');
-  const noisePhase=Math.floor(t*12)*13.7;
+  const noisePhase=Math.floor(frameTime*12)*13.7;
   for(let i=0;i<lum.length;i++){
     const k=4*i, gray=.2126*pixels[k]+.7152*pixels[k+1]+.0722*pixels[k+2];
     const noise=grain?grain*Math.sin(127.1*i+noisePhase)*Math.sin(i*3.23+1):0;
@@ -60,21 +67,21 @@ function render(){
     lum[i]=255*Math.pow((inverse?255-light:light)/255,power);
   }
   if(sharp){if(renderSharp.length!==lum.length)renderSharp=new Uint8ClampedArray(lum.length);renderSharp.set(lum);const copy=renderSharp;for(let i=cols;i<lum.length-cols;i++)if(i%cols&&i%cols!==cols-1)lum[i]+=sharp*(4*copy[i]-copy[i-1]-copy[i+1]-copy[i-cols]-copy[i+cols])}
-  const perfLum=perfFrames?performance.now():0;
+  const perfLum=timings?performance.now():0;
   const angle=val('degrees')*Math.PI/180,cx=Math.cos(angle),cy=Math.sin(angle),mid=val('middle')/100,map=$('mapping').value,mix=val('strength')/100,flow=val('flow')/100;
   const ramp=Array.from($('chars').value||' .:-=+*#@');
   const mode=$('mode').selectedIndex, glitch=val('glitch')/100;
   const edges=$('edges').checked, tint=[null,[1,1,1],[.43,1,.54],[1,.65,.25],rgbValues().map(a=>a/255)][mode];
   ctx.fillStyle=$('paper').value; ctx.fillRect(0,0,W,H);
   ctx.font='bold '+dy+'px '+family();
-  ctx.textAlign='center'; ctx.textBaseline='middle'; lines=[];
+  ctx.textAlign='center'; ctx.textBaseline='middle'; if(preview)lines=[];
   const signedSat=inverse?-sat:sat;
   const gradDen=Math.abs(cx)+Math.abs(cy);
-  const glitchPhase=Math.floor(t*13)*51;
+  const glitchPhase=Math.floor(frameTime*13)*51;
   let lastInk=null;
   for(let y=0;y<rows;y++){
     let line='';
-    const offset=wave*Math.sin(y*.28+t*3)+(Math.sin(93*y+glitchPhase)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*t)):0);
+    const offset=wave*Math.sin(y*.28+frameTime*3)+(Math.sin(93*y+glitchPhase)>.99-glitch*.21?Math.round(glitch*9*Math.sin(y+19*frameTime)):0);
     for(let x=0;x<cols;x++){
       const i=y*cols+x, k=i*4, l=lum[i];
       let c=ramp[Math.round(l/255*(ramp.length-1))];
@@ -96,7 +103,7 @@ function render(){
       if(mode===5){
         const X=(x+.5)/cols-.5,Y=(y+.5)/rows-.5;
         let u=map==='tone'?l/255:map==='radial'?Math.hypot(X,Y)*1.414:.5+(X*cx+Y*cy)/gradDen;
-        if(flow)u=.5-.5*Math.cos(Math.PI*(u+t*flow*.6));
+        if(flow)u=.5-.5*Math.cos(Math.PI*(u+frameTime*flow*.6));
         const j=u<mid?0:1,q=j?(u-mid)/(1-mid):u/mid;
         const a=colors[j],z=colors[j+1],m=mix*v/255;
         r=r*(1-mix)+m*(a[0]*(1-q)+z[0]*q);
@@ -109,9 +116,9 @@ function render(){
       if(ink!==lastInk){ctx.fillStyle=ink;lastInk=ink}
       ctx.fillText(c,(x+.5+offset)*dx,(y+.5)*dy,dx);
     }
-    lines.push(line);
+    if(preview)lines.push(line);
   }
-  const perfGlyph=perfFrames?performance.now():0;
+  const perfGlyph=timings?performance.now():0;
   ctx.save();
   if(val('bloom')){
     resizeLayer(glow,Math.max(1,Math.round(W/9)),Math.max(1,Math.round(H/9)));
@@ -129,13 +136,14 @@ function render(){
     ctx.save();ctx.scale(W,H);const shade=ctx.createRadialGradient(.5,.5,.16,.5,.5,.7);
     shade.addColorStop(0,'transparent');shade.addColorStop(1,'rgba(0,0,0,'+val('vig')/100+')');ctx.fillStyle=shade;ctx.fillRect(0,0,1,1);ctx.restore();
   }
-  const [a0,b0]=bounds(),outT=elapsed((t-a0)/(b0-a0)),fi=number('fadeIn'),fo=number('fadeOut');
+  const fi=number('fadeIn'),fo=number('fadeOut');
   const opacity=1-Math.max(0,Math.min(1,fi?outT/fi:1,fo?(timing[200]-outT)/fo:1));
   if(opacity){ctx.fillStyle='rgba(0,0,0,'+opacity+')';ctx.fillRect(0,0,W,H)}
-  $('strip').lastElementChild.style.left=100*Math.min(1,t/(duration()||30))+'%';
+  if(!preview)return true;
+  $('strip').lastElementChild.style.left=100*Math.min(1,frameTime/(duration()||30))+'%';
   $('info').textContent=(english&&source===demo.canvas&&!orbit?'Orbital knot':nameTag)+'  ·  '+W+' × '+H+' px  ·  '+cols+' × '+rows+(english?' characters':' znaków');
   timeline();
-  if(perfFrames){
+  if(timings){
     const end=performance.now();
     perfFrames.push({sample:perfSample-perfStart,lum:perfLum-perfSample,glyph:perfGlyph-perfLum,post:end-perfGlyph,total:end-perfStart,grid:cols+' × '+rows});
     if(perfFrames.length>240)perfFrames.shift();

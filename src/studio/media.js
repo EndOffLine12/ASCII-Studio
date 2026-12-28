@@ -9,11 +9,11 @@ function play(state){
   if(state)source.play().catch(()=>{if(playing&&video()&&source.paused)play(false);});
   else source.pause();
 }
-function select(next,title,address=''){
+function select(next,title,address='',file=null){
   sourceRevision++;
   if(video()){source.pause();source.onended=source.onseeked=source.ondurationchange=source.onprogress=source.ontimeupdate=source.onloadedmetadata=null;}
   if(url)URL.revokeObjectURL(url);
-  source=next; nameTag=title; url=address; t=0;removeSound();resetCut();
+  source=next; sourceFile=file; nameTag=title; url=address; t=0;removeSound();resetCut();
   scrubbing=false; scrubSource=null; timeline();
   if(video()){
     source.onseeked=()=>{t=source.currentTime;timeline();update();};
@@ -26,22 +26,22 @@ function select(next,title,address=''){
   play(true); update(); tell('Dźwięk możesz dodać w ustawieniach zaawansowanych.');
 }
 function load(f){
-  if(!f||recorder||preparing)return;
+  if(!f||exportJob)return;
   const ticket=++pending, address=URL.createObjectURL(f);
   const film=f.type.startsWith('video/')||/\.(mp4|mov|webm|m4v|ogv)$/i.test(f.name);
   const next=film?document.createElement('video'):new Image();
   next.muted=true; next.playsInline=true;
   next[film?'onloadeddata':'onload']=()=>{
-    if(ticket===pending&&!recorder){
+    if(ticket===pending&&!exportJob){
       if(film&&!Number.isFinite(next.duration)&&!(next.seekable.length&&Number.isFinite(next.seekable.end(next.seekable.length-1)))){
         next.onloadeddata=null;let ready=false;
         const finish=()=>{if(ready)return;ready=true;next.removeEventListener('seeked',finish);
-          if(ticket!==pending||recorder){URL.revokeObjectURL(address);return;}
-          try{next.currentTime=0}catch{} select(next,f.name,address);
+          if(ticket!==pending||exportJob){URL.revokeObjectURL(address);return;}
+          try{next.currentTime=0}catch{} select(next,f.name,address,f);
         };
         next.addEventListener('seeked',finish,{once:true});
         try{next.currentTime=1e10;setTimeout(finish,1500)}catch{finish();}
-      }else select(next,f.name,address);
+      }else select(next,f.name,address,f);
     }
     else URL.revokeObjectURL(address);
   };
@@ -68,7 +68,7 @@ function clock(n){
 }
 function timeline(){
  const d=duration(),pos=video()?source.currentTime:t;
- seek.disabled=!!recorder||preparing||!d;
+ seek.disabled=!!exportJob||!d;
  if(d&&!scrubbing){seek.max=d;seek.value=Math.min(d,pos);}
  if(!d){seek.max=1;seek.value=0;}
  seek.style.setProperty('--p',(d?100*Number(seek.value)/d:0)+'%');

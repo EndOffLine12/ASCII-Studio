@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
     }
     preset.value='custom';preset.onchange();check(!$('bitrateCustom').hidden,'custom shown');
     for(const n of [1,37.5,max]){field.value=String(n);check(requestedBitrate()===Math.round(n*1000000),'custom '+n)}
-    for(const n of ['',0,-20,max+1]){field.value=String(n);check(requestedBitrate()===null,'invalid '+n);await $('rec').onclick();check(!recorder&&!preparing,'invalid recording started')}
+    for(const n of ['',0,-20,max+1]){field.value=String(n);check(requestedBitrate()===null,'invalid '+n);$('rec').click();await $('videoExportDownload').onclick();check(!exportJob,'invalid export started');$('videoExportCancel').click()}
     field.value='37.5';
     check(api.snapshot().settings.mbps===37.5,'bridge snapshot');
     check(api.schema().fields.mbps.max===max,'bridge schema');
@@ -34,24 +34,23 @@ const assert=require('node:assert/strict');
     locale(true);check(preset.options[preset.options.length-1].text==='Custom','English');
     preset.value='custom';preset.onchange();field.value='53.5';
     check(requestedBitrate()===53500000,'53.5 Mbps');
-    // Real local VP9 recording of the built-in visual demo, no audio.
+    // Real local VP9 export of the built-in visual demo, no audio.
     const opt=[...codec.options].find(o=>o.text.includes('VP9'));
     check(opt,'VP9 encoder missing');codec.value=opt.value;
     $('size').value='1280';$('cols').value='80';update();
     $('startAt').value='0';$('endAt').value='1';trim();
     let output=null;save=(blob,ext)=>output={bytes:blob.size,ext};
-    let requested=null;const Native=window.MediaRecorder;
-    window.MediaRecorder=class extends Native{constructor(stream,options){requested=options.videoBitsPerSecond;super(stream,options)}};
-    await $('rec').onclick();
-    check(!!recorder,'recording start '+$('msg').textContent);
-    const reported=recorder.videoBitsPerSecond;
+    let requested=null;
+    const nativeConfigure=VideoEncoder.prototype.configure;
+    VideoEncoder.prototype.configure=function(config){requested=config.bitrate;return nativeConfigure.call(this,config)};
+    $('rec').click();
+    const finished=$('videoExportDownload').onclick();
+    check(!!exportJob&&codec.disabled,'export lock');
+    await finished;
     check(requested===53500000,'encoder request '+requested);
-    check(field.disabled&&preset.disabled,'recording lock');
-    const until=performance.now()+12000;
-    while(!output&&performance.now()<until)await new Promise(r=>setTimeout(r,50));
-    check(output&&output.bytes>0&&output.ext==='webm','recorded video');
-    check(!field.disabled&&!preset.disabled,'recording unlock');
-    return {presetDefault:12,customMax:max,requested,reported,output};
+    check(output&&output.bytes>0&&output.ext==='webm','exported video: '+$('videoExportStatus').textContent);
+    check(!exportJob&&!codec.disabled,'export unlock');
+    return {presetDefault:12,customMax:max,requested,output};
   });
   assert.deepEqual(errors,[]);
   console.log('PASS',JSON.stringify(result));

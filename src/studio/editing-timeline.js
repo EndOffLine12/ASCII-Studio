@@ -11,7 +11,6 @@ function resetCut(){
  $('ramp').value='flat';$('v0').value=1;$('v1').value=.5;$('v2').value=1;
  $('fadeIn').value=$('fadeOut').value=0;$('loopClip').checked=false;drawSpeed();
 }
-let recordEpoch=0,recordOffset=0;
 let rates=[1,1,1],shape='flat',timing=[0];
 const chart=$('curve');
 let points=[],activePoint=0,dragID=null;
@@ -50,9 +49,9 @@ function graph(){
  $('v0').closest('.triple').hidden=manual;$('pointTools').hidden=!manual;
  if(manual){
   const pt=points[activePoint];$('pointInfo').textContent=(a+pt.x*(b-a)).toFixed(2)+' s · '+pt.y.toFixed(2)+'×';
-  $('deletePt').disabled=!!recorder||activePoint===0||activePoint===points.length-1;
+  $('deletePt').disabled=!!exportJob||activePoint===0||activePoint===points.length-1;
  }
- chart.style.cursor=recorder?'default':'crosshair';
+ chart.style.cursor=exportJob?'default':'crosshair';
 }
 function xy(e){
  const r=chart.getBoundingClientRect();return {x:clampV((e.clientX-r.left-36)/(r.width-52),0,1),y:clampV(Math.round((.25+(152-e.clientY+r.top)*3.75/136)*20)/20,.25,4)};
@@ -63,7 +62,7 @@ function movePt(x,y){
  pt.y=clampV(Math.round(y*20)/20,.25,4);drawSpeed();update();
 }
 chart.onpointerdown=e=>{
- if(recorder||preparing||e.button!==0||dragID!==null)return;
+ if(exportJob||e.button!==0||dragID!==null)return;
  if(shape!=='manual'){points=basePoints();$('ramp').value='manual'}
  const p=xy(e),distance=q=>Math.hypot((q.x-p.x)*(chart.clientWidth-52),(q.y-p.y)*136/3.75);
  const near=points.reduce((best,q,i)=>distance(q)<distance(points[best])?i:best,0);
@@ -76,12 +75,12 @@ chart.onpointerdown=e=>{
  }
  dragID=e.pointerId;chart.setPointerCapture(dragID);drawSpeed();
 };
-chart.onpointermove=e=>{if(e.pointerId===dragID&&!recorder&&!preparing){const p=xy(e);movePt(p.x,p.y)}};
+chart.onpointermove=e=>{if(e.pointerId===dragID&&!exportJob){const p=xy(e);movePt(p.x,p.y)}};
 chart.onlostpointercapture=()=>dragID=null;
 $('deletePt').onclick=()=>{if(activePoint>0&&activePoint<points.length-1){points.splice(activePoint,1);activePoint--;drawSpeed();update()}};
 $('resetPt').onclick=()=>{points=[{x:0,y:1},{x:1,y:1}];activePoint=0;drawSpeed();update()};
 chart.onkeydown=e=>{
- if(shape!=='manual'||recorder||preparing)return;
+ if(shape!=='manual'||exportJob)return;
  const p=points[activePoint];
  if(e.key==='Delete')$('deletePt').click();
  else if(e.key==='Enter'){activePoint=(activePoint+1)%points.length;graph()}
@@ -99,7 +98,7 @@ function speed(p){if(shape==='manual')return manualSpeed(p);
 function elapsed(p){const x=Math.min(1,Math.max(0,p))*200,i=Math.min(199,Math.floor(x));return timing[i]+(timing[i+1]-timing[i])*(x-i)}
 function drawSpeed(){
  const [a,b]=bounds();if($('ramp').value==='manual'&&!points.length)points=basePoints();rates=['v0','v1','v2'].map(number);shape=$('ramp').value;
- for(const id of ['v1','v2'])$(id).disabled=shape==='flat'||!!recorder;
+ for(const id of ['v1','v2'])$(id).disabled=shape==='flat'||!!exportJob;
  timing=[0];for(let i=1;i<=200;i++)timing.push(timing[i-1]+(b-a)/200/speed((i-.5)/200));graph();
  $('estimate').textContent=tr('Fragment ','Clip ')+a.toFixed(2)+' – '+b.toFixed(2)+' s  →  '+timing[200].toFixed(2)+' s';
  const bar=$('strip').firstElementChild;bar.style.left=100*a/(duration()||30)+'%';bar.style.width=100*(b-a)/(duration()||30)+'%';$('leftGrip').style.left=bar.style.left;$('rightGrip').style.left=100*b/(duration()||30)+'%';
@@ -114,7 +113,6 @@ $('clearCut').onclick=()=>{resetCut();jump(0)};
 $('preview').onclick=()=>{jump(bounds()[0]);play(true)};
 $('startAt').onchange=$('endAt').onchange=trim;
 function finishClip(){
- if(finishing)return;
- if(!recorder&&($('loopClip').checked||(!cut&&!video()))){jump(bounds()[0]);play(true);return}
- play(false);if(recorder)stop();update();
+ if(!exportJob&&($('loopClip').checked||(!cut&&!video()))){jump(bounds()[0]);play(true);return}
+ play(false);update();
 }

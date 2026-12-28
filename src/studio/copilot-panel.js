@@ -127,15 +127,15 @@ const copilotPanel = (() => {
  $('cpImport').addEventListener('click',()=>$('cpImageFile').click());
  $('cpImageFile').addEventListener('change',()=>{
    const f=$('cpImageFile').files[0];$('cpImageFile').value='';
-   if(f&&f.type.startsWith('image/')&&!recorder&&!preparing){load(f);setOpen(false)}
+   if(f&&f.type.startsWith('image/')&&!exportJob){load(f);setOpen(false)}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();setOpen(false)}});
  function syncVisibility(){
-  const hidden=!!document.fullscreenElement||document.body.classList.contains('viewport-fullscreen')||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-pressed')==='true';
+  const hidden=!!document.fullscreenElement||document.body.classList.contains('viewport-fullscreen')||document.body.classList.contains('wall')||document.body.classList.contains('faq')||$('rec').getAttribute('aria-busy')==='true';
   if(hidden&&open)setOpen(false,false);shell.hidden=hidden;
  }
  new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});
- new MutationObserver(syncVisibility).observe($('rec'),{attributes:true,attributeFilter:['aria-pressed']});
+ new MutationObserver(syncVisibility).observe($('rec'),{attributes:true,attributeFilter:['aria-busy']});
  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  document.addEventListener('fullscreenchange',syncVisibility);
  selectTab('chat');labels();syncVisibility();

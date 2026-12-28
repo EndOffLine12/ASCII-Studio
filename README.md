@@ -15,7 +15,7 @@
 
 ---
 
-ASCII Studio transforms images and video into customizable ASCII compositions. Its Dark Cosmic Arcade interface combines an interactive ASCII galaxy with real-time rendering controls, timeline editing, color grading and media export. The generated editor runs directly in a compatible browser, without an application server or npm packages.
+ASCII Studio transforms images and video into customizable ASCII compositions. Its Dark Cosmic Arcade interface combines an interactive ASCII galaxy with real-time rendering controls, timeline editing, color grading and media export. The generated editor runs directly in a compatible browser, without an application server or an npm install.
 
 ## Features
 
@@ -25,8 +25,8 @@ ASCII Studio transforms images and video into customizable ASCII compositions. I
 | Color | Original, monochrome, phosphor, amber, RGB and gradient modes |
 | Motion | Timeline trimming, playback and manual or preset speed ramps |
 | Effects | Bloom and advanced visual adjustments |
-| Audio | Audio import and recording workflow |
-| Export | TXT, PNG and browser-dependent video recording; custom target bitrate 1–100 Mb/s |
+| Audio | Import a separate file with volume, offset and fades |
+| Export | TXT, PNG and frame-by-frame MP4 and WebM export; custom target bitrate 1–100 Mb/s |
 | Cosmic interface | Animated ASCII galaxy, standalone wallpaper and bilingual FAQ |
 | ASCII Copilot | Local contextual assistance and an animated liquid droplet launcher |
 
@@ -71,11 +71,17 @@ Select **Settings → Pages → Source → GitHub Actions**. The included Pages 
 In the editor, choose **Preview engine**:
 - **Auto / Worker** (default): renders the built-in system-font preview off the main thread where supported, keeping only one frame in flight and discarding stale frames.
 - **WebGL 2 (Beta)**: experimental GPU glyph atlas for supported characters and effects; falls back safely to the worker or Canvas 2D.
-- **Canvas 2D**: synchronous reference renderer, also used automatically by custom or document-registered fonts, diagnostics and recording.
+- **Canvas 2D**: synchronous reference renderer, also used automatically by custom or document-registered fonts, and diagnostics.
 
-The optimized CPU renderer reuses buffers and avoids repeated canvas resizes and per-character allocations. All three modes retain the selected grid and output dimensions. PNG, TXT and video recording retain the synchronous reference path. Video target bitrate is still configurable from 1–100 Mb/s. Browser performance varies by device; neither FPS nor exact encoder bitrate is guaranteed.
+The optimized CPU renderer reuses buffers and avoids repeated canvas resizes and per-character allocations. All three modes retain the selected grid and output dimensions. PNG, TXT and video export use the reference Canvas 2D renderer. Browser and hardware performance affect preview FPS and export time.
 
 For local diagnostics, call `ASCIIStudioPreview.snapshot()` in the browser console. Use `ASCIIStudioPerformance.start()` and `ASCIIStudioPerformance.stop()` for opt-in CPU render timings. Nothing is transmitted.
+
+## Download a video clip
+
+Set the In and Out points in **Advanced settings → Edit**. Choose **Download video**, select **MP4 · H.264** or **WebM · VP9**, then press **Download**. Studio renders the selected interval frame by frame at the chosen FPS, including speed ramps and any separately added audio. The live preview and display refresh rate are independent of this export. The source may have fewer frames than the export FPS, so consecutive output frames can show the same source frame.
+
+The export uses the browser's WebCodecs encoders and a bundled copy of [Mediabunny 1.66.8](https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz), licensed under [MPL 2.0](src/vendor/mediabunny.LICENSE). Codec support depends on the browser and export settings. Long exports use more memory because the file is assembled locally before download.
 
 ## ASCII Copilot
 
@@ -113,7 +119,7 @@ const proposal = settings.propose({
 const transaction = settings.apply(proposal.id);
 ```
 
-The transaction's `before` snapshot can support a subsequent undo proposal. The bridge rejects unknown parameters, invalid ranges, stale proposals and changes during recording or timeline dragging. Source or audio changes invalidate prepared proposals. It does not execute model-generated code or transmit media.
+The transaction's `before` snapshot can support a subsequent undo proposal. The bridge rejects unknown parameters, invalid ranges, stale proposals and changes during video export or timeline dragging. Source or audio changes invalidate prepared proposals. It does not execute model-generated code or transmit media.
 
 Color identifiers: `original`, `mono`, `phosphor`, `amber`, `rgb`, `gradient`. Manual speed ramps use ordered `speedPoints` objects `{x,y}`, with normalized positions from 0 to 1, endpoints at 0 and 1, and speeds from 0.25× to 4×.
 
@@ -133,7 +139,7 @@ flowchart LR
 
 | Path | Responsibility |
 | --- | --- |
-| `src/studio/` | Editor, rendering, media, timeline, audio, recording and UI |
+| `src/studio/` | Editor, rendering, media, timeline, audio, video export and UI |
 | `src/studio/order.json` | Explicit JavaScript concatenation order |
 | `src/studio/settings-bridge.js` | Validated settings interface |
 | `src/studio/copilot-panel.js` | Local assistant logic |
@@ -196,7 +202,7 @@ These results are not a guarantee of long-duration export stability, sustained 1
 
 **Where should I make changes?** In `src/`, then regenerate the HTML with `node scripts/build.cjs`.
 
-**Can I export video?** The editor includes video recording; codec availability depends on the browser. H.264 and VP9 were tested on short samples in Edge.
+**Can I export video?** Yes. Choose Download video after selecting your clip. H.264 MP4 and VP9 WebM are supported when the browser provides the corresponding encoders.
 
 ## Contributions and licensing
 

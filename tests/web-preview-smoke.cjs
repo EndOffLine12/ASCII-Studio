@@ -20,7 +20,27 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
    const [download]=await Promise.all([page.waitForEvent('download',{timeout:30000}),page.locator('#'+id).click()]);
    assert.ok(download.suggestedFilename().endsWith(extension));assert.equal(await download.failure(),null);
   }
+  await page.evaluate(()=>{
+   $('size').value='1280';$('cols').value='65';$('fps').value='60';
+   $('startAt').value='1.25';$('endAt').value='1.75';trim();
+   window.exportWorkerFrames=0;
+   const post=Worker.prototype.postMessage;
+   Worker.prototype.postMessage=function(message,transfer){
+    this.addEventListener('message',event=>{if(event.data.bitmap)window.exportWorkerFrames++},{once:true});
+    return post.call(this,message,transfer);
+   };
+  });
   await page.setViewportSize({width:375,height:780});
+  await page.locator('#rec').click();
+  assert.ok(await page.locator('#videoExport').isVisible());
+  await page.locator('#codec').selectOption({label:'MP4 · H.264'});
+  const [movie]=await Promise.all([
+   page.waitForEvent('download',{timeout:30000}),page.locator('#videoExportDownload').click()
+  ]);
+  assert.equal(movie.suggestedFilename(),'ASCII-Studio.mp4');
+  assert.equal(await movie.failure(),null);
+  assert.equal(await page.evaluate(()=>window.exportWorkerFrames),30,'worker rendered every output frame');
+  assert.ok(!await page.locator('#videoExport').isVisible());
   await page.locator('#full').click();
   await page.waitForFunction(()=>document.fullscreenElement||document.body.classList.contains('viewport-fullscreen'));
   await page.evaluate(()=>{if(document.fullscreenElement)return document.exitFullscreen();document.querySelector('#fullExit').click()});

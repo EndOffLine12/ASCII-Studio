@@ -1,12 +1,12 @@
-const soundtrack=new Audio();let ac,mediaIn,volumeNode,audioBus,soundURL='',audioReady=false;
+const soundtrack=new Audio();let ac,mediaIn,volumeNode,soundFile=null,soundURL='',audioReady=false;
 function removeSound(){
  soundtrack.pause();soundtrack.removeAttribute('src');soundtrack.load();audioReady=false;
- if(soundURL)URL.revokeObjectURL(soundURL);soundURL='';$('song').textContent='';$('sound').value='';
+ if(soundURL)URL.revokeObjectURL(soundURL);soundURL='';soundFile=null;$('song').textContent='';$('sound').value='';
 }
 $('removeSound').onclick=removeSound;$('music').onclick=()=>$('sound').click();
 $('sound').onchange=()=>{
- const f=$('sound').files[0];if(!f)return;removeSound();
- if(!ac){ac=new AudioContext();mediaIn=ac.createMediaElementSource(soundtrack);volumeNode=ac.createGain();audioBus=ac.createMediaStreamDestination();mediaIn.connect(volumeNode);volumeNode.connect(ac.destination);volumeNode.connect(audioBus)}
+ const f=$('sound').files[0];if(!f)return;removeSound();soundFile=f;
+ if(!ac){ac=new AudioContext();mediaIn=ac.createMediaElementSource(soundtrack);volumeNode=ac.createGain();mediaIn.connect(volumeNode);volumeNode.connect(ac.destination)}
  ac.resume();soundURL=URL.createObjectURL(f);soundtrack.src=soundURL;
  soundtrack.onloadedmetadata=()=>{audioReady=true;$('song').textContent=f.name+' · '+soundtrack.duration.toFixed(2)+' s';play(false);jump(bounds()[0])};
  soundtrack.onerror=()=>{if(soundURL){removeSound();tell(tr('Nie można odczytać tego pliku audio.','Cannot read the audio file.'))}};

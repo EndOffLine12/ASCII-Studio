@@ -74,19 +74,48 @@
  data.items.add(new File([wav],'silence.wav',{type:'audio/wav'}));$('sound').files=data.files;$('sound').onchange();
  await until(()=>audioReady,'audio');
  result.exports=[];
+ const offlineExport=typeof buildVideoFile==='function';
+ if(offlineExport){
+   window.MediaRecorder=class{constructor(){throw Error('Export attempted to record the preview')}};
+   view.captureStream=()=>{throw Error('Export attempted to capture the preview')};
+   renderPreview=()=>{};
+   set('fps',120);
+ }
  for(const format of ['H.264','VP9']){
    const option=Array.from(codec.options).find(o=>o.text.includes(format));
    if(!option){result.exports.push([format,'unsupported']);continue}
-   codec.value=option.value;let output;save=(blob,ext)=>output={blob,ext};await $('rec').onclick();
-   check(!!recorder,format+' recorder: '+$('msg').textContent);
-   const tracks=recorder.stream.getTracks().map(t=>t.kind).sort();
-   if($('copilotShell')){await wait(30);check($('copilotShell').hidden,'Copilot must hide during recording')}
-   if(window.ASCIIStudioSettings){let rejected=false;try{window.ASCIIStudioSettings.propose({bloom:20})}catch{rejected=true}check(rejected,'recording lock')}
-   await until(()=>!!output,format+' export');
+   codec.value=option.value;let output;save=(blob,ext)=>output={blob,ext};
+   let tracks,frameCount,videoLength;
+   if(offlineExport){
+     const expectedFrames=Math.ceil(timing[200]*val('fps')-1e-8);
+     $('rec').click();check($('videoExport').open,'download dialog');
+     const finished=$('videoExportDownload').onclick();
+     check(!!exportJob,format+' export job');
+     if($('copilotShell')){await wait(30);check($('copilotShell').hidden,'Copilot must hide during export')}
+     let rejected=false;try{window.ASCIIStudioSettings.propose({bloom:20})}catch{rejected=true}check(rejected,'export lock');
+     await finished;
+     check(output,format+' export: '+$('videoExportStatus').textContent);
+     check(!exportJob&&!$('videoExport').open,'export dialog cleanup');
+     const input=new StudioMedia.Input({source:new StudioMedia.BlobSource(output.blob),formats:StudioMedia.ALL_FORMATS});
+     try{
+       const videoTrack=await input.getPrimaryVideoTrack();
+       const audioTrack=await input.getPrimaryAudioTrack();
+       tracks=audioTrack?['audio','video']:['video'];
+       frameCount=(await videoTrack.computePacketStats()).packetCount;
+       videoLength=await videoTrack.computeDuration();
+       check(frameCount===expectedFrames,format+' frame count '+frameCount+' / '+expectedFrames);
+       check(Math.abs(videoLength-timing[200])<.009,format+' duration '+videoLength+' / '+timing[200]);
+     }finally{input.dispose()}
+   }else{
+     await $('rec').onclick();
+     check(!!recorder,format+' recorder: '+$('msg').textContent);
+     tracks=recorder.stream.getTracks().map(t=>t.kind).sort();
+     await until(()=>!!output,format+' export');
+   }
    check(output.blob.size>0,'empty export');
    const clip=document.createElement('video');clip.muted=true;clip.src=URL.createObjectURL(output.blob);
    await until(()=>clip.readyState>=1,format+' metadata'); check(clip.videoWidth===1280,'resolution');
-   result.exports.push([format,output.ext,tracks,clip.videoWidth,clip.videoHeight,output.blob.size,Number.isFinite(clip.duration)?clip.duration:null]);
+   result.exports.push([format,output.ext,tracks,clip.videoWidth,clip.videoHeight,output.blob.size,Number.isFinite(clip.duration)?clip.duration:null,frameCount,videoLength]);
    if(format==='VP9'){
      load(new File([output.blob],'test.webm',{type:'video/webm'}));
      await until(()=>video()&&duration()>0,'video import');play(false);seek.value=Math.min(.35,duration()*.5);seekTo();
@@ -119,6 +148,56 @@
    location.hash='galaxy';route();await wait(30);check(shell.hidden,'galaxy hides Copilot');
    location.hash='studio';route();await wait(30);check(!shell.hidden,'return to editor');
    result.copilot={passed:true,local:true,import:true,language:true,recordingVisibility:true};
+ }
+ if(offlineExport){
+   // A three-second clip whose thirds can be distinguished after ASCII rendering.
+   const canvas=document.createElement('canvas');
+   canvas.width=160;canvas.height=90;
+   const pixels=canvas.getContext('2d');
+   const inputFile=new StudioMedia.Output({format:new StudioMedia.WebMOutputFormat(),target:new StudioMedia.BufferTarget()});
+   const videoFrames=new StudioMedia.CanvasSource(canvas,{codec:'vp8',bitrate:1000000,latencyMode:'quality'});
+   inputFile.addVideoTrack(videoFrames);
+   await inputFile.start();
+   const colors=['#d22','#2d2','#22d'];
+   for(let i=0;i<36;i++){
+     pixels.fillStyle=colors[Math.floor(i/12)];
+     pixels.fillRect(0,0,canvas.width,canvas.height);
+     await videoFrames.add(i/12,1/12);
+   }
+   await inputFile.finalize();
+   const file=new File([inputFile.target.buffer],'colors.webm',{type:'video/webm'});
+   load(file);await until(()=>sourceFile===file,'synthetic video import');play(false);
+   $('reset').click();play(false);set('size',1280);set('cols',45);set('bloom',0);set('chars','@');
+   set('fps',60);set('startAt',1.25);set('endAt',2.25);trim();drawSpeed();
+   jump(.25);await until(()=>!source.seeking,'seek outside selection');
+   const before=source.currentTime;
+   let output;save=(blob,ext)=>output={blob,ext};
+   codec.value=formats.find(item=>item.extension==='mp4'&&item.codec==='avc').value;
+   $('rec').click();const canceled=$('videoExportDownload').onclick();
+   await until(()=>!exportJob||$('videoExportProgress').value>0,'export progress');
+   check(!!exportJob,'export should still be active before cancel');
+   $('videoExportCancel').click();await canceled;
+   check(!output&&!exportJob&&!$('videoExport').open,'cancel should discard and unlock');
+   $('rec').click();await $('videoExportDownload').onclick();
+   check(output?.ext==='mp4','retry/export of imported video: '+$('videoExportStatus').textContent);
+   check(!playing&&Math.abs(before-source.currentTime)<.001,'export moved the preview');
+   const input=new StudioMedia.Input({source:new StudioMedia.BlobSource(output.blob),formats:StudioMedia.ALL_FORMATS});
+   try{
+     const track=await input.getPrimaryVideoTrack();
+     const sink=new StudioMedia.CanvasSink(track);
+     async function dominant(at){
+       const {canvas}=await sink.getCanvas(at);
+       const {data}=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+       const sums=[0,0,0];
+       for(let n=0;n<data.length;n+=4)for(let k=0;k<3;k++)sums[k]+=data[n+k];
+       return sums.indexOf(Math.max(...sums));
+     }
+     check(await dominant(0)===1,'first output frame should be green, from inside the trim');
+     check(await dominant(.95)===2,'last part of the output should be blue');
+     check(await input.computeDuration()===1,'precise one-second cut');
+     check((await track.computePacketStats()).packetCount===60,'all 60 frames from imported video');
+   }finally{input.dispose()}
+   result.trimmedVideo={duration:1,frames:60,previewPreserved:true,cancelAndRetry:true};
  }
  await fetch('/result',{method:'POST',body:JSON.stringify(result)});
 })().catch(error=>fetch('/result',{method:'POST',body:JSON.stringify({error:error.stack||String(error)})}));

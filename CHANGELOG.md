@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Replaced live preview recording with frame-by-frame MP4 and WebM downloads for the selected trim, including speed changes and optional audio.
+- Rounded all four corners of the video download button and format selector.
+
 - Optimized the CPU renderer: reused buffers, canvas layers and scalar color channels.
 - Added single-flight worker preview, stale-frame rejection and safe fallback.
 - Added optional WebGL 2 glyph-atlas preview beta; recording and file exports retain Canvas 2D.

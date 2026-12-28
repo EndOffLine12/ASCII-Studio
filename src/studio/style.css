@@ -74,10 +74,8 @@ strong .logo{font:700 29px/1.2 Consolas,monospace;letter-spacing:-3px;padding-ri
 .upload #custom{width:59%!important}
 @media(max-width:440px){strong .logo{font-size:23px}strong{gap:7px}.upload #custom{width:54%!important}}
 .record{display:flex;align-items:stretch}
-#codec{width:auto;margin:0;padding:8px 10px;color:#bcecff;background:#131a35;border-radius:9px 0 0 9px;cursor:pointer}
-.record #rec{border-radius:0 9px 9px 0;margin:0 0 0 -1px}
-#rec[aria-pressed=true]{background:#551e42;border-color:#f488bd}
-#rec[aria-pressed=true]:before{content:'■'}
+#codec{width:auto;margin:0;padding:8px 10px;color:#bcecff;background:#131a35;cursor:pointer}
+.record #rec{margin:0}
 @media(max-width:850px){.record{margin-left:auto}}
 @media(max-width:650px){.record{order:2}#codec,.record #rec{font-size:12px;padding:7px 6px}#rec:before{margin-right:4px}#png,#txt{padding:7px}}
 @media(max-width:390px){header{gap:5px}#png,#txt{font-size:12px;padding:7px 5px}#codec{padding:7px 3px}}
@@ -107,9 +105,6 @@ button{position:relative;overflow:hidden;isolation:isolate}
 button::after{content:"";position:absolute;inset:-40% -30%;pointer-events:none;background:linear-gradient(110deg,transparent 37%,#ffffff3b 49%,transparent 61%);transform:translateX(-85%);z-index:-1}
 #open{--glass:linear-gradient(110deg,#79eaffdb,#9acaffde 47%,#bd9cffed);--tint:#4175ad;--rim:#c6fdffb0;--haze:#698cff50;color:#090e29;font-weight:700}
 #reset{color:#d7cdff;font-size:12px}
-#codec{border-radius:15px 0 0 15px}
-.record #rec{border-radius:0 15px 15px 0}
-#rec[aria-pressed=true]{--tint:#691e46;--rim:#ff87bb;--haze:#f0489450}
 #rec:before{display:inline-block;text-shadow:0 0 8px #f7619b}
 select,input[type=text]{border-radius:11px}
 option,optgroup{background:#121730;color:#eff3ff}
@@ -251,3 +246,11 @@ body.viewport-fullscreen{position:fixed;top:var(--fullscreen-scroll,0px);left:0;
 #bitrateCustom{margin-top:10px}#bitrateCustom p{margin:6px 0 0}
 #bitrateCustom input:invalid{border-color:#ff8ca8}
 #previewStatus{font:10px var(--code);color:#a6afcf;margin-top:5px;text-align:right}
+#videoExport{width:min(420px,calc(100% - 32px));max-width:none;padding:22px;border:1px solid #536489;border-radius:16px;background:#101624;color:#eef6ff}
+#videoExport::backdrop{background:#04060bc9}
+#videoExport h2{margin:0 0 16px}
+#videoExport label{display:grid;gap:8px}
+#videoExport select,#videoExport progress{width:100%}
+#videoExport progress{margin-top:16px;accent-color:#75edff}
+#videoExportStatus{margin:12px 0;min-height:1.2em}
+#videoExport .tools{justify-content:flex-end}
