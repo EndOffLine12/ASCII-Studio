@@ -187,13 +187,20 @@
        renderFrame(canvas,1.25,context,at);
        const {width,height}=context.canvas;
        const {data}=context.getImageData(0,0,width,height);
-       let ink=0;
-       for(let n=1;n<data.length;n+=4)if(data[n]>100)ink++;
+       const ink={total:0,left:0,right:0};
+       for(let n=1;n<data.length;n+=4){
+         if(data[n]<=100)continue;
+         ink.total++;
+         const x=((n-1)/4)%width;
+         if(x<width/3)ink.left++;
+         if(x>=width*2/3)ink.right++;
+       }
        return ink;
      }
-     const full=inkAt(.5), growing=inkAt(.09), scattering=inkAt(.91);
-     check(inkAt(0)<growing&&growing<full,'intro grows from the center');
-     check(inkAt(1)===0&&scattering>0&&scattering<full,'outro scatters and clears the glyphs');
+     const seed=inkAt(0), full=inkAt(.5), growing=inkAt(.04), scattering=inkAt(.94);
+     check(seed.total>0&&seed.total<growing.total&&growing.total<full.total,'intro grows from a visible seed');
+     check(growing.left===0&&growing.right===0,'early bloom stays centered');
+     check(inkAt(1).total===0&&scattering.left>scattering.right&&scattering.total<full.total,'outro scatters from right to left');
    }
    jump(.25);await until(()=>!source.seeking,'seek outside selection');
    const before=source.currentTime;

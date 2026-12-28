@@ -116,12 +116,14 @@ function renderFrame(frame,frameTime,ctx,outT,preview=false){
   const compression=Math.max(1,(growTime+scatterTime)/clipLength);
   const growth=growTime?Math.max(0,Math.min(1,outT*compression/growTime)):1;
   const scatter=scatterTime?1-Math.max(0,Math.min(1,remaining*compression/scatterTime)):0;
+  const reveal=growth*growth*(3-2*growth);
+  const revealRadius=Math.hypot(.85/cols,.85/rows)+.84*reveal;
+  const revealFeather=.018+.10*reveal;
+  const seedLight=65*(1-growth)**3;
   ctx.fillStyle=$('paper').value; ctx.fillRect(0,0,W,H);
   if(growth<1){
-    const eased=growth*growth*(3-2*growth);
-    const zoom=.025+.975*eased;
+    const zoom=.88+.12*reveal;
     ctx.save();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
-    ctx.globalAlpha=Math.min(1,.25+growth*3);
   }
   ctx.font='bold '+dy+'px '+family();
   ctx.textAlign='center'; ctx.textBaseline='middle'; if(preview)lines=[];
@@ -142,14 +144,22 @@ function renderFrame(frame,frameTime,ctx,outT,preview=false){
       }
       line+=c; if(c===' ')continue;
       let glyphColumn=x+.5+offset, glyphRow=y+.5;
+      if(growth<1){
+        const distance=Math.hypot((x+.5)/cols-.5,(y+.5)/rows-.5);
+        const visibility=Math.min(1,(revealRadius-distance)/revealFeather);
+        if(visibility<=0)continue;
+        ctx.globalAlpha=visibility*visibility*(3-2*visibility);
+      }
       if(scatter){
-        // Keep each cell's release time and trajectory stable when scrubbing.
-        const seed=(Math.imul(i+1, 0x9e3779b1)>>>0)/0x100000000;
-        const drift=Math.max(0,Math.min(1,(scatter-seed*.72)/.28));
+        // The break travels right to left while released glyphs drift up and right.
+        const noise=Math.imul((i+1)^((i+1)>>>8),0x45d9f3b);
+        const seed=(noise>>>16)/65536, lift=(noise&65535)/65536;
+        const release=.58*(1-(x+.5)/cols)+.12*seed;
+        const drift=Math.min(1,Math.max(0,(scatter-release)/.30));
         if(drift>=1)continue;
-        glyphColumn+=drift*cols*(.04+seed*.15);
-        glyphRow+=drift*rows*(seed*.12-.16);
-        ctx.globalAlpha=1-drift;
+        glyphColumn+=drift*cols*(.06+seed*.17);
+        glyphRow-=drift*rows*(.04+lift*.19);
+        ctx.globalAlpha=1-drift*drift;
       }
       const v=Math.min(255,l*1.3+30);
       let r,g,b;
@@ -171,7 +181,7 @@ function renderFrame(frame,frameTime,ctx,outT,preview=false){
         g=g*(1-mix)+m*(a[1]*(1-q)+z[1]*q);
         b=b*(1-mix)+m*(a[2]*(1-q)+z[2]*q);
       }
-      r+=warm;b-=warm;
+      r+=warm+seedLight;g+=seedLight;b+=seedLight-warm;
       if(split){ctx.fillStyle='rgba(255,45,95,.5)';ctx.fillText(c,(glyphColumn-split)*dx,glyphRow*dy,dx);ctx.fillStyle='rgba(42,220,255,.5)';ctx.fillText(c,(glyphColumn+split)*dx,glyphRow*dy,dx);lastInk=null}
       const ink='#'+renderHex[Math.round(clamp(r))]+renderHex[Math.round(clamp(g))]+renderHex[Math.round(clamp(b))];
       if(ink!==lastInk){ctx.fillStyle=ink;lastInk=ink}
